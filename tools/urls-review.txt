@@ -1,0 +1,2 @@
+https://www.figma.com/api/mcp/asset/b00094ff-2439-43a4-9be4-d0def4e4d44d.svg chevron-down
+https://www.figma.com/api/mcp/asset/f491bc60-c458-484f-8f09-01e3264c9d8e.svg chevron-right-double

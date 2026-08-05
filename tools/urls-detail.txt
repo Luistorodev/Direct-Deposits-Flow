@@ -1,0 +1,4 @@
+https://www.figma.com/api/mcp/asset/584cebbd-df4f-4d9c-abf9-a03b9cf3d818.svg arrow-narrow-down-left
+https://www.figma.com/api/mcp/asset/b227f7b6-0168-4335-b1ca-811bbf7582e7.svg share-07
+https://www.figma.com/api/mcp/asset/c5cf4686-fa98-4d6a-9c84-318cba622096.svg headphones-02
+https://www.figma.com/api/mcp/asset/d9436e4b-6666-4d05-bc1d-d325501e9944.png ontop-logo

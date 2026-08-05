@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+/* Design tokens lifted from Figma: 🔥 Global account · Revamp
+   file qCWuW85WxRQajYiHKm3R29 — the sp/br vars the design system emits
+   map onto Tailwind's spacing and radius scale below. */
+@theme {
+  --font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Text — the add-funds flow uses the gray-blue ramp (text/primary,
+     text/secondary), while the dashboard still uses the warm ramp. Both are
+     live in the file, so both are here. */
+  --color-ink: #1d2939;
+  --color-muted: #475467;
+
+  /* Warm neutral ramp (dashboard) */
+  --color-warm-ink: #423d3e;
+  --color-warm-soft: #5d5657;
+  --color-warm-muted: #776e6f;
+  --color-faint: #a7a0a1;
+
+  /* Surfaces + lines: Grey/100, Grey/200 */
+  --color-line: #e5e3e3;
+  --color-line-soft: #f3f2f2;
+  --color-line-strong: #c9c5c5;
+  --color-canvas: #fafafa;
+  --color-fill: #f3f2f2;
+
+  /* Purple (primary) ramp */
+  --color-brand: #7a50f7;
+  --color-purple-50: #f3efff;
+  --color-purple-100: #d3c5fc;
+  --color-purple-200: #bca7fb;
+  --color-purple-500: #906df8;
+  --color-purple-600: #6643ce;
+  --color-brand-ink: #0d0a3f;
+
+  /* Status */
+  --color-success: #137030;
+  --color-success-mid: #309048;
+  --color-success-tint: #e8ffea;
+  --color-danger: #d93128;
+  --color-danger-strong: #b00f0e;
+  --color-danger-tint: #fff3f0;
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* The harness chrome sits on a dark desk so the phone reads as the subject. */
+.desk {
+  background: radial-gradient(
+    1200px 800px at 50% -10%,
+    #2c2a33 0%,
+    #1a191e 55%,
+    #141317 100%
+  );
+}
+
+/* The keypad is OS chrome — Inter in the design, not the product font. */
+.keypad-font {
+  font-family: Inter, -apple-system, system-ui, sans-serif;
+}
+
+/* A real phone has no visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

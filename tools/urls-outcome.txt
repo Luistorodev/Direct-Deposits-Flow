@@ -1,0 +1,2 @@
+https://www.figma.com/api/mcp/asset/79480d5c-5e30-4cc7-aa0f-aef40291fe71.svg glow-ellipse
+https://www.figma.com/api/mcp/asset/c4145260-46eb-4c01-9006-0e4379880a52.svg illus-in-process

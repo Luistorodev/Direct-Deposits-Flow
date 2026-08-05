@@ -1,0 +1,4 @@
+https://www.figma.com/api/mcp/asset/c5b2be2d-f825-4106-8486-2f8a7d0e6ac8.svg illus-failed
+https://www.figma.com/api/mcp/asset/1e02adc6-0563-45fd-98c4-40c23c015757.svg failed-x-a
+https://www.figma.com/api/mcp/asset/3c416573-ce44-4c8e-898d-adedd6577098.svg failed-x-b
+https://www.figma.com/api/mcp/asset/54e94b3a-5a82-4325-85d6-54778a289c3d.svg failed-x-c

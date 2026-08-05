@@ -1,0 +1,33 @@
+https://www.figma.com/api/mcp/asset/01e3462b-705b-42c0-8254-c273c28c63a2.svg battery
+https://www.figma.com/api/mcp/asset/b7932f3c-34a4-408c-9067-c47264eed19b.svg wifi
+https://www.figma.com/api/mcp/asset/4d970763-ecf9-47ee-a326-1d167cde6213.svg cellular-connection
+https://www.figma.com/api/mcp/asset/03722430-e8e4-4332-a1e9-f19334512daf.svg type-gray
+https://www.figma.com/api/mcp/asset/5ff0d78a-4f72-4b92-86f1-a546e3c43d3d.png image918
+https://www.figma.com/api/mcp/asset/9009a5b2-3a19-4a28-bfc7-c160d1093342.svg x-close
+https://www.figma.com/api/mcp/asset/75aee971-5ea1-498a-9d40-0cbaac161f98.svg
+https://www.figma.com/api/mcp/asset/640fce84-7784-4d06-8504-e6a0e85e02b3.svg us
+https://www.figma.com/api/mcp/asset/2a12ae0d-f6d7-41c2-b143-0dcdbbc4b2f2.svg
+https://www.figma.com/api/mcp/asset/eb8dfac2-6312-401b-a0b0-ce595789591f.svg
+https://www.figma.com/api/mcp/asset/53129273-264d-49e9-93e8-36c3ba77b292.svg icon1
+https://www.figma.com/api/mcp/asset/d10e9f21-f568-483a-ab32-99db0ccee28d.png flag
+https://www.figma.com/api/mcp/asset/377679f4-adb4-4490-ab22-d23dae82299f.png
+https://www.figma.com/api/mcp/asset/a3457508-671c-462d-bf22-86b917f8d2e8.png background-image1
+https://www.figma.com/api/mcp/asset/9637ee0b-f94b-457f-a89a-49182fce7947.png image919
+https://www.figma.com/api/mcp/asset/a7302815-8bd6-4e72-9c73-9f7a52414c51.svg element146
+https://www.figma.com/api/mcp/asset/54f26abf-e241-4e60-89b2-211a5a259b50.svg element145
+https://www.figma.com/api/mcp/asset/d002054d-c89c-464f-921b-c0348e84e698.svg element144
+https://www.figma.com/api/mcp/asset/165a307e-67f5-4bc1-8196-104b3bb6a806.svg icon2
+https://www.figma.com/api/mcp/asset/f2759ed5-b6bd-4361-8a08-c96ca361935a.svg icon3
+https://www.figma.com/api/mcp/asset/c191baf2-be17-4e87-a175-dd7fb6ac5d10.svg icon4
+https://www.figma.com/api/mcp/asset/b9859aa4-97b4-46c5-9d85-a2dfec5b418d.svg icon5
+https://www.figma.com/api/mcp/asset/3ef84fbc-87b4-47f5-8a5a-489325997411.svg icon6
+https://www.figma.com/api/mcp/asset/1e040a39-0178-4610-ba2e-6e5d297b9d7a.svg icon7
+https://www.figma.com/api/mcp/asset/cf365acb-d097-495a-bbbf-2e00bacb372b.svg icon8
+https://www.figma.com/api/mcp/asset/16dd8258-b01a-49b5-b242-ff99671dae7b.svg icon9
+https://www.figma.com/api/mcp/asset/a876c873-ccd9-4256-bd26-0e6d8d74b97a.svg icon10
+https://www.figma.com/api/mcp/asset/80e378c9-cfa8-41a7-8b6c-0321177a4e62.svg icon11
+https://www.figma.com/api/mcp/asset/49de77b8-df08-4902-8131-650c2034d39e.svg icon12
+https://www.figma.com/api/mcp/asset/fe806c77-45e7-48fe-9a77-6bf1f5bdf71f.svg icon13
+https://www.figma.com/api/mcp/asset/227fb212-3285-497d-bfad-2e4414424faa.svg icon14
+https://www.figma.com/api/mcp/asset/5a0d9311-2939-49c1-8a25-f33e4917232e.svg icon15
+https://www.figma.com/api/mcp/asset/6e37f83f-de05-4579-84a9-52b9148267b3.svg icon16

@@ -1,0 +1,6 @@
+https://www.figma.com/api/mcp/asset/8a800ad7-545e-4f95-b9d3-46eac8854f3a.png onb-hero
+https://www.figma.com/api/mcp/asset/c049dd06-eb8d-455d-ac50-308d7db8b39f.svg link-external-02
+https://www.figma.com/api/mcp/asset/7aed3656-4683-4ceb-ad1a-9b2d4a4d82d6.svg coins-stacked-03
+https://www.figma.com/api/mcp/asset/96e6ee8b-d067-4e6a-ac03-813a38fbad7e.svg coins-swap-02-dark
+https://www.figma.com/api/mcp/asset/53949d40-5f84-405d-84cf-db44f17205ae.svg clock-check
+https://www.figma.com/api/mcp/asset/d960e615-0a6d-452b-a212-9361cdc83cb7.svg checkbox-unchecked

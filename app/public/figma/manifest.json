@@ -1,0 +1,397 @@
+{
+ "announcement-01": {
+  "bytes": 3402,
+  "file": "announcement-01.svg",
+  "hash": "36fdb3da362d8c95"
+ },
+ "arrow-down-left": {
+  "bytes": 650,
+  "file": "arrow-down-left.svg",
+  "hash": "d702840209f1fda6"
+ },
+ "arrow-narrow-down-left": {
+  "bytes": 592,
+  "file": "arrow-narrow-down-left.svg",
+  "hash": "fc553ddc7986d56e"
+ },
+ "arrow-narrow-left": {
+  "bytes": 647,
+  "file": "arrow-narrow-left.svg",
+  "hash": "ad5d509276c9d532"
+ },
+ "arrow-narrow-up-right": {
+  "bytes": 664,
+  "file": "arrow-narrow-up-right.svg",
+  "hash": "0661469147c3e45c"
+ },
+ "banner-bg": {
+  "bytes": 743040,
+  "file": "banner-bg.png",
+  "hash": "8017d055620adfec"
+ },
+ "bell-04": {
+  "bytes": 3038,
+  "file": "bell-04.svg",
+  "hash": "fd392b275967bad1"
+ },
+ "blob-144": {
+  "bytes": 731,
+  "file": "blob-144.svg",
+  "hash": "34fb1be9b7916630"
+ },
+ "blob-145": {
+  "bytes": 984,
+  "file": "blob-145.svg",
+  "hash": "ee362544dddef4f2"
+ },
+ "blob-146": {
+  "bytes": 712,
+  "file": "blob-146.svg",
+  "hash": "4571234f0445a7aa"
+ },
+ "braze-placeholder": {
+  "bytes": 18162,
+  "file": "braze-placeholder.png",
+  "hash": "f3a847e04287a460"
+ },
+ "card-bg-1": {
+  "bytes": 465139,
+  "file": "card-bg-1.png",
+  "hash": "558b61f98ba0cc9d"
+ },
+ "card-bg-2": {
+  "bytes": 1549659,
+  "file": "card-bg-2.png",
+  "hash": "2e29ce9a65f68d9d"
+ },
+ "check-circle": {
+  "bytes": 792,
+  "file": "check-circle.svg",
+  "hash": "6d00a3453bc2205f"
+ },
+ "checkbox-unchecked": {
+  "bytes": 656,
+  "file": "checkbox-unchecked.svg",
+  "hash": "44fabea46963260a"
+ },
+ "chevron-down": {
+  "bytes": 593,
+  "file": "chevron-down.svg",
+  "hash": "7aab94ab06e9bae9"
+ },
+ "chevron-right": {
+  "bytes": 593,
+  "file": "chevron-right.svg",
+  "hash": "ec3f9a47494f0d54"
+ },
+ "chevron-right-alt": {
+  "bytes": 593,
+  "file": "chevron-right-alt.svg",
+  "hash": "bb3cdc830a23fa00"
+ },
+ "chevron-right-double": {
+  "bytes": 926,
+  "file": "chevron-right-double.svg",
+  "hash": "debcb8763a18880e"
+ },
+ "clock-check": {
+  "bytes": 1436,
+  "file": "clock-check.svg",
+  "hash": "41a8aa81236f4412"
+ },
+ "coins-stacked-03": {
+  "bytes": 4623,
+  "file": "coins-stacked-03.svg",
+  "hash": "99980e7cf62d92f5"
+ },
+ "coins-swap-02": {
+  "bytes": 2136,
+  "file": "coins-swap-02.svg",
+  "hash": "3f04f9f6fb7e743e"
+ },
+ "coins-swap-02-dark": {
+  "bytes": 2136,
+  "file": "coins-swap-02-dark.svg",
+  "hash": "0bc3ae407a6c7513"
+ },
+ "copy-06": {
+  "bytes": 2996,
+  "file": "copy-06.svg",
+  "hash": "710998aebafe7791"
+ },
+ "credit-card-02": {
+  "bytes": 2458,
+  "file": "credit-card-02.svg",
+  "hash": "e58b14c141eec687"
+ },
+ "dots-horizontal": {
+  "bytes": 795,
+  "file": "dots-horizontal.svg",
+  "hash": "3e48c365f5c49974"
+ },
+ "eye": {
+  "bytes": 2490,
+  "file": "eye.svg",
+  "hash": "38bf97574f30f914"
+ },
+ "failed-x-a": {
+  "bytes": 645,
+  "file": "failed-x-a.svg",
+  "hash": "d34d49721b99c61a"
+ },
+ "failed-x-b": {
+  "bytes": 647,
+  "file": "failed-x-b.svg",
+  "hash": "362a3a3a5af75b41"
+ },
+ "failed-x-c": {
+  "bytes": 475,
+  "file": "failed-x-c.svg",
+  "hash": "10cb334638baef69"
+ },
+ "flag-co-1": {
+  "bytes": 297,
+  "file": "flag-co-1.svg",
+  "hash": "2b9e13602321620e"
+ },
+ "flag-co-2": {
+  "bytes": 362,
+  "file": "flag-co-2.svg",
+  "hash": "3e533a74c9996bf9"
+ },
+ "flag-co-3": {
+  "bytes": 301,
+  "file": "flag-co-3.svg",
+  "hash": "73930d4e916fbc90"
+ },
+ "flag-us-1": {
+  "bytes": 326,
+  "file": "flag-us-1.svg",
+  "hash": "8bcba1d406b64eec"
+ },
+ "flag-us-2": {
+  "bytes": 803,
+  "file": "flag-us-2.svg",
+  "hash": "b3863f796e6bf666"
+ },
+ "flag-us-3": {
+  "bytes": 1473,
+  "file": "flag-us-3.svg",
+  "hash": "702d67b3128c3ce5"
+ },
+ "globe-01": {
+  "bytes": 1131,
+  "file": "globe-01.svg",
+  "hash": "ffd3853dc64a5056"
+ },
+ "glow-ellipse": {
+  "bytes": 660,
+  "file": "glow-ellipse.svg",
+  "hash": "be6a8c5ff8f06e62"
+ },
+ "headphones-02": {
+  "bytes": 1403,
+  "file": "headphones-02.svg",
+  "hash": "9b9c111de9b79370"
+ },
+ "home-05": {
+  "bytes": 4148,
+  "file": "home-05.svg",
+  "hash": "51c25f894f2c576d"
+ },
+ "illus-coin-1": {
+  "bytes": 3474462,
+  "file": "illus-coin-1.png",
+  "hash": "e287e12050bde18c"
+ },
+ "illus-failed": {
+  "bytes": 4781,
+  "file": "illus-failed.svg",
+  "hash": "b958e85ae53b3f9d"
+ },
+ "illus-in-process": {
+  "bytes": 3335,
+  "file": "illus-in-process.svg",
+  "hash": "73dfa72ce7da7c22"
+ },
+ "info-circle": {
+  "bytes": 731,
+  "file": "info-circle.svg",
+  "hash": "17a6099fe15318f3"
+ },
+ "info-circle-dash": {
+  "bytes": 1051,
+  "file": "info-circle-dash.svg",
+  "hash": "1398f3943b70d1d1"
+ },
+ "key-remove": {
+  "bytes": 1317,
+  "file": "key-remove.svg",
+  "hash": "4660bf2b3c367d06"
+ },
+ "link-03": {
+  "bytes": 2499,
+  "file": "link-03.svg",
+  "hash": "c71ff76fab8d1d9d"
+ },
+ "link-external-02": {
+  "bytes": 2432,
+  "file": "link-external-02.svg",
+  "hash": "e623678c567e7a26"
+ },
+ "onb-hero": {
+  "bytes": 2095022,
+  "file": "onb-hero.png",
+  "hash": "f493e0188deb96f3"
+ },
+ "ontop-isologo": {
+  "bytes": 1964,
+  "file": "ontop-isologo.svg",
+  "hash": "1429d3b0294934b1"
+ },
+ "ontop-logo": {
+  "bytes": 40717,
+  "file": "ontop-logo.png",
+  "hash": "e20e5524b862f323"
+ },
+ "plus": {
+  "bytes": 1008,
+  "file": "plus.svg",
+  "hash": "2a899d0e966043cd"
+ },
+ "plus-circle": {
+  "bytes": 1010,
+  "file": "plus-circle.svg",
+  "hash": "c5e531c11b020aaf"
+ },
+ "plus-sm": {
+  "bytes": 652,
+  "file": "plus-sm.svg",
+  "hash": "554f79b5e51071be"
+ },
+ "qr-code": {
+  "bytes": 52576,
+  "file": "qr-code.png",
+  "hash": "68e654662a45c28d"
+ },
+ "radio-checked": {
+  "bytes": 731,
+  "file": "radio-checked.svg",
+  "hash": "ee2ceeb93cf64d58"
+ },
+ "rocket-02": {
+  "bytes": 3833,
+  "file": "rocket-02.svg",
+  "hash": "1e24b1b178da8a88"
+ },
+ "sb-battery": {
+  "bytes": 563,
+  "file": "sb-battery.svg",
+  "hash": "ab5897254baeb0cc"
+ },
+ "sb-cellular": {
+  "bytes": 1051,
+  "file": "sb-cellular.svg",
+  "hash": "ee2339077014ce98"
+ },
+ "sb-wifi": {
+  "bytes": 1571,
+  "file": "sb-wifi.svg",
+  "hash": "bf0d5727a910d67e"
+ },
+ "search-sm": {
+  "bytes": 819,
+  "file": "search-sm.svg",
+  "hash": "fea75755d1477199"
+ },
+ "send-01": {
+  "bytes": 1312,
+  "file": "send-01.svg",
+  "hash": "19c79289f292ac2e"
+ },
+ "share-07": {
+  "bytes": 2132,
+  "file": "share-07.svg",
+  "hash": "b60e0577b81ed494"
+ },
+ "share-07-btn": {
+  "bytes": 2130,
+  "file": "share-07-btn.svg",
+  "hash": "193843ee3b9b65c9"
+ },
+ "shield-tick": {
+  "bytes": 2764,
+  "file": "shield-tick.svg",
+  "hash": "1983298e34bd4426"
+ },
+ "stars-01": {
+  "bytes": 4144,
+  "file": "stars-01.svg",
+  "hash": "188c6b9defc97388"
+ },
+ "switch-arrow": {
+  "bytes": 679,
+  "file": "switch-arrow.svg",
+  "hash": "3f137e76547592ab"
+ },
+ "switch-horizontal-01": {
+  "bytes": 1057,
+  "file": "switch-horizontal-01.svg",
+  "hash": "8228af848174a05e"
+ },
+ "toast-alert": {
+  "bytes": 2046,
+  "file": "toast-alert.svg",
+  "hash": "d6f9b95b75069490"
+ },
+ "trend-up-01": {
+  "bytes": 1611,
+  "file": "trend-up-01.svg",
+  "hash": "b74c627d31009f64"
+ },
+ "usdc-badge": {
+  "bytes": 244461,
+  "file": "usdc-badge.png",
+  "hash": "30edafd863cf943e"
+ },
+ "usdc-coin-1": {
+  "bytes": 799,
+  "file": "usdc-coin-1.svg",
+  "hash": "d77a8c054a14580a"
+ },
+ "usdc-coin-2": {
+  "bytes": 1744,
+  "file": "usdc-coin-2.svg",
+  "hash": "c8d6b4f8895a92e0"
+ },
+ "usdc-coin-3": {
+  "bytes": 2179,
+  "file": "usdc-coin-3.svg",
+  "hash": "faad3e9cfce3dda1"
+ },
+ "usdc-flag-1": {
+  "bytes": 326,
+  "file": "usdc-flag-1.svg",
+  "hash": "84b468cf98cdb1cb"
+ },
+ "usdc-flag-2": {
+  "bytes": 797,
+  "file": "usdc-flag-2.svg",
+  "hash": "3d602ca027d29c85"
+ },
+ "usdc-flag-3": {
+  "bytes": 1491,
+  "file": "usdc-flag-3.svg",
+  "hash": "f15fce338ace399d"
+ },
+ "x-circle": {
+  "bytes": 984,
+  "file": "x-circle.svg",
+  "hash": "9721a82fbbaeaa29"
+ },
+ "x-close": {
+  "bytes": 782,
+  "file": "x-close.svg",
+  "hash": "55c4d64c36d0f92b"
+ }
+}

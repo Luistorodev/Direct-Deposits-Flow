@@ -1,0 +1,631 @@
+const imgBattery = "https://www.figma.com/api/mcp/asset/01e3462b-705b-42c0-8254-c273c28c63a2.svg";
+const imgWifi = "https://www.figma.com/api/mcp/asset/b7932f3c-34a4-408c-9067-c47264eed19b.svg";
+const imgCellularConnection = "https://www.figma.com/api/mcp/asset/4d970763-ecf9-47ee-a326-1d167cde6213.svg";
+const imgTypeGray = "https://www.figma.com/api/mcp/asset/03722430-e8e4-4332-a1e9-f19334512daf.svg";
+const imgImage918 = "https://www.figma.com/api/mcp/asset/5ff0d78a-4f72-4b92-86f1-a546e3c43d3d.png";
+const imgXClose = "https://www.figma.com/api/mcp/asset/9009a5b2-3a19-4a28-bfc7-c160d1093342.svg";
+const imgIcon = "https://www.figma.com/api/mcp/asset/75aee971-5ea1-498a-9d40-0cbaac161f98.svg";
+const imgUs = "https://www.figma.com/api/mcp/asset/640fce84-7784-4d06-8504-e6a0e85e02b3.svg";
+const imgGroup = "https://www.figma.com/api/mcp/asset/2a12ae0d-f6d7-41c2-b143-0dcdbbc4b2f2.svg";
+const imgVector = "https://www.figma.com/api/mcp/asset/eb8dfac2-6312-401b-a0b0-ce595789591f.svg";
+const imgIcon1 = "https://www.figma.com/api/mcp/asset/53129273-264d-49e9-93e8-36c3ba77b292.svg";
+const imgFlag = "https://www.figma.com/api/mcp/asset/d10e9f21-f568-483a-ab32-99db0ccee28d.png";
+const imgBackgroundImage = "https://www.figma.com/api/mcp/asset/377679f4-adb4-4490-ab22-d23dae82299f.png";
+const imgBackgroundImage1 = "https://www.figma.com/api/mcp/asset/a3457508-671c-462d-bf22-86b917f8d2e8.png";
+const imgImage919 = "https://www.figma.com/api/mcp/asset/9637ee0b-f94b-457f-a89a-49182fce7947.png";
+const imgElement146 = "https://www.figma.com/api/mcp/asset/a7302815-8bd6-4e72-9c73-9f7a52414c51.svg";
+const imgElement145 = "https://www.figma.com/api/mcp/asset/54f26abf-e241-4e60-89b2-211a5a259b50.svg";
+const imgElement144 = "https://www.figma.com/api/mcp/asset/d002054d-c89c-464f-921b-c0348e84e698.svg";
+const imgIcon2 = "https://www.figma.com/api/mcp/asset/165a307e-67f5-4bc1-8196-104b3bb6a806.svg";
+const imgIcon3 = "https://www.figma.com/api/mcp/asset/f2759ed5-b6bd-4361-8a08-c96ca361935a.svg";
+const imgIcon4 = "https://www.figma.com/api/mcp/asset/c191baf2-be17-4e87-a175-dd7fb6ac5d10.svg";
+const imgIcon5 = "https://www.figma.com/api/mcp/asset/b9859aa4-97b4-46c5-9d85-a2dfec5b418d.svg";
+const imgIcon6 = "https://www.figma.com/api/mcp/asset/3ef84fbc-87b4-47f5-8a5a-489325997411.svg";
+const imgIcon7 = "https://www.figma.com/api/mcp/asset/1e040a39-0178-4610-ba2e-6e5d297b9d7a.svg";
+const imgIcon8 = "https://www.figma.com/api/mcp/asset/cf365acb-d097-495a-bbbf-2e00bacb372b.svg";
+const imgIcon9 = "https://www.figma.com/api/mcp/asset/16dd8258-b01a-49b5-b242-ff99671dae7b.svg";
+const imgIcon10 = "https://www.figma.com/api/mcp/asset/a876c873-ccd9-4256-bd26-0e6d8d74b97a.svg";
+const imgIcon11 = "https://www.figma.com/api/mcp/asset/80e378c9-cfa8-41a7-8b6c-0321177a4e62.svg";
+const imgIcon12 = "https://www.figma.com/api/mcp/asset/49de77b8-df08-4902-8131-650c2034d39e.svg";
+const imgIcon13 = "https://www.figma.com/api/mcp/asset/fe806c77-45e7-48fe-9a77-6bf1f5bdf71f.svg";
+const imgIcon14 = "https://www.figma.com/api/mcp/asset/227fb212-3285-497d-bfad-2e4414424faa.svg";
+const imgIcon15 = "https://www.figma.com/api/mcp/asset/5a0d9311-2939-49c1-8a25-f33e4917232e.svg";
+const imgIcon16 = "https://www.figma.com/api/mcp/asset/6e37f83f-de05-4579-84a9-52b9148267b3.svg";
+
+function StatusBar({ className }: { className?: string }) {
+  return (
+    <div className={className || "h-[44px] relative w-[360px]"} data-node-id="1:13089" data-name="Status Bar">
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['General_Sans:Semibold'] leading-[normal] left-[48px] not-italic text-[15px] text-black text-center top-[calc(50%-8px)] tracking-[-0.3px] w-[54px]" data-node-id="1:13090">
+        9:41
+      </p>
+      <div className="-translate-y-1/2 absolute h-[11.333px] right-[14.34px] top-[calc(50%+1px)] w-[24.328px]" data-node-id="1:13091" data-name="Battery">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgBattery} />
+      </div>
+      <div className="-translate-y-1/2 absolute h-[11px] right-[43.67px] top-[calc(50%+0.83px)] w-[15.333px]" data-node-id="1:13095" data-name="Wifi">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgWifi} />
+      </div>
+      <div className="-translate-y-1/2 absolute h-[10.667px] right-[64px] top-[calc(50%+1px)] w-[17px]" data-node-id="1:13099" data-name="Cellular Connection">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgCellularConnection} />
+      </div>
+    </div>
+  );
+}
+
+type OntopIsologoProps = {
+  className?: string;
+  type?: "gray";
+};
+
+function OntopIsologo({ className, type = "gray" }: OntopIsologoProps) {
+  return (
+    <div className={className || "h-[32px] overflow-clip relative w-[45.135px]"} data-node-id="1:3345">
+      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgTypeGray} />
+    </div>
+  );
+}
+
+function Placeholder({ className }: { className?: string }) {
+  return (
+    <div className={className || "bg-[#eff1f3] h-[95px] overflow-clip relative rounded-[var(--br-08,8px)] w-[328px]"} data-node-id="15581:40542" data-name="Placeholder">
+      <div className="absolute left-[130px] size-[66px] top-[3px]" data-node-id="15581:40543" data-name="image 918">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage918} />
+      </div>
+      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['General_Sans:Semibold'] justify-center leading-[0] left-[calc(50%-74px)] not-italic text-[#a7a0a1] text-[10px] top-[61px] whitespace-nowrap" data-node-id="15581:40544">
+        <p className="leading-[normal]">Placeholder banner from braze</p>
+      </div>
+      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['General_Sans:Semibold'] justify-center leading-[0] left-[calc(50%-14px)] not-italic text-[#a7a0a1] text-[8px] top-[73.5px] whitespace-nowrap" data-node-id="15581:40545">
+        <p className="leading-[normal]">328x95</p>
+      </div>
+      <div className="absolute bg-white border-[#c9c5c5] border-[1.2px] border-solid content-stretch drop-shadow-[0px_1.2px_1.2px_rgba(13,12,12,0.05)] flex items-center justify-center left-[296px] p-[9.6px] rounded-[38.4px] size-[24px] top-[7px]" data-node-id="15581:40546" data-name="Button[Mobile]">
+        <div className="relative shrink-0 size-[24px]" data-node-id="15581:40547" data-name="x-close">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgXClose} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type EntityCardProps = {
+  className?: string;
+  state?: "Default";
+  type?: "Empty";
+};
+
+function EntityCard({ className, state = "Default", type = "Empty" }: EntityCardProps) {
+  return (
+    <div className={className || "bg-white border-[#f3f2f2] border-[1.063px] border-solid content-stretch flex flex-col gap-[23px] h-[107px] items-start justify-end overflow-clip p-[var(--sp-08,8px)] relative rounded-[var(--br-12,12px)] w-[193px]"} data-node-id="15581:39056">
+      <div className="content-stretch flex flex-col gap-[var(--sp-04,4px)] items-start relative shrink-0" data-node-id="15581:39059">
+        <div className="content-stretch drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)] flex items-center justify-center overflow-clip p-[var(--sp-08,8px)] relative rounded-[var(--br-32,32px)] shrink-0" data-node-id="15581:39060" data-name="Button[Mobile]">
+          <div className="overflow-clip relative shrink-0 size-[20px]" data-node-id="I15581:39060;1774:10955" data-name="plus-circle">
+            <div className="absolute inset-[4.17%]" data-node-id="I15581:39060;1774:10955;5951:26981" data-name="Icon">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
+            </div>
+          </div>
+        </div>
+        <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[20px] not-italic relative shrink-0 text-[#776e6f] text-[14px] w-[177px]" data-node-id="15581:39061">
+          Add new account
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function Us({ className }: { className?: string }) {
+  return (
+    <div className={className || "overflow-clip relative size-[24px]"} data-node-id="1:2616" data-name="US">
+      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgUs} />
+      <div className="absolute inset-[10.87%_0_0_1.72%]" data-node-id="1:2618" data-name="Group">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup} />
+      </div>
+      <div className="absolute bottom-1/2 left-0 right-1/2 top-0" data-node-id="1:2623" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
+      </div>
+    </div>
+  );
+}
+
+type CurrencyCardOnDesignProps = {
+  className?: string;
+  property1?: "Payroll";
+};
+
+function CurrencyCardOnDesign({ className, property1 = "Payroll" }: CurrencyCardOnDesignProps) {
+  return (
+    <div className={className || "content-stretch flex flex-col items-start relative"} data-node-id="15581:39032">
+      <div className="bg-white border border-[#f3f2f2] border-solid content-stretch flex flex-col gap-[var(--br-24,24px)] items-start overflow-clip p-[var(--sp-08,8px)] relative rounded-[var(--br-12,12px)] shrink-0 w-[193px]" data-node-id="15581:39033" data-name="Currency Card">
+        <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I15581:39033;8847:19049" data-name="Container">
+          <div className="bg-[#fafafa] border border-[#e5e3e3] border-solid content-stretch flex items-center overflow-clip p-[var(--sp-04,4px)] relative rounded-[var(--br-16,16px)] shrink-0" data-node-id="I15581:39033;8847:19050" data-name="_Currency_Tag">
+            <div className="content-stretch flex gap-[4px] items-center relative shrink-0" data-node-id="I15581:39033;8847:19050;8840:1969" data-name="Frame">
+              <Us className="overflow-clip relative shrink-0 size-[16px]" />
+              <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[normal] not-italic relative shrink-0 text-[#423d3e] text-[10px] whitespace-nowrap" data-node-id="I15581:39033;8847:19050;8840:1971">
+                Payroll account
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[var(--sp-04,4px)] items-start relative shrink-0 w-full" data-node-id="I15581:39033;8847:19051" data-name="Container">
+          <p className="[word-break:break-word] font-['General_Sans:Semibold'] leading-[28px] not-italic relative shrink-0 text-[#423d3e] text-[24px] w-full" data-node-id="I15581:39033;8847:19052">
+            1,000,000.00
+          </p>
+          <div className="content-stretch flex gap-[2px] items-start relative shrink-0 w-full" data-node-id="I15581:39033;8847:19053" data-name="Container">
+            <p className="[word-break:break-word] flex-[1_0_0] font-['General_Sans:Medium'] leading-[normal] min-w-px not-italic relative text-[#776e6f] text-[10px]" data-node-id="I15581:39033;8847:19055">
+              USD
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type NotificationIndicatorProps = {
+  className?: string;
+  showNotificationBadge?: boolean;
+  status?: "Default";
+};
+
+function NotificationIndicator({ className, showNotificationBadge = true, status = "Default" }: NotificationIndicatorProps) {
+  return (
+    <div className={className || "content-stretch flex gap-[10px] items-center justify-center px-[var(--sp-08,8px)] py-[8px] relative size-[32px]"} data-node-id="15386:13277">
+      <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="15386:13278" data-name="bell-04">
+        <div className="absolute inset-[4.27%_10.29%_5.03%_13.16%]" data-node-id="I15386:13278;6018:27091" data-name="Icon">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon1} />
+        </div>
+      </div>
+      {showNotificationBadge && (
+        <div className="absolute bg-[#d93128] overflow-clip right-0 rounded-[var(--br-100,99999px)] size-[16px] top-0" data-node-id="15386:13279" data-name="Notification Badge">
+          <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['General_Sans:Semibold'] justify-center leading-[0] left-[8px] not-italic size-[16px] text-[8px] text-center text-white top-[8px]" data-node-id="I15386:13279;6792:4167">
+            <p className="leading-[normal]">1</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function HomeToastDepositoCompletado() {
+  return (
+    <div className="relative size-full" data-node-id="19997:52328" data-name="Home / Toast Depósito Completado">
+      <div className="absolute bg-[#fafafa] h-[800px] left-0 overflow-clip rounded-[var(--br-12,12px)] top-0 w-[var(--width,360px)]" data-node-id="19997:52329" data-name="Dashboard/Home">
+        <div className="absolute h-[485px] left-[calc(75%+46px)] opacity-35 top-[29px] w-[528px]" data-node-id="I19997:52329;10685:6500" data-name="Shaula">
+          <div className="absolute flex inset-[0_18.71%_30.88%_15.15%] items-center justify-center" data-node-id="I19997:52329;10685:6500;705:323" style={{ containerType: "size" }}>
+            <div className="flex-none h-[hypot(1.06035cqw,98.9396cqh)] rotate-[-0.59deg] skew-x-[0.05deg] w-[hypot(98.9396cqw,-1.06035cqh)]">
+              <div className="relative size-full" data-name="Element 146">
+                <div className="absolute inset-[-89.9%_-86.3%]">
+                  <img alt="" className="block max-w-none size-full" src={imgElement146} />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="absolute flex inset-[4.97%_12.76%_0_0] items-center justify-center" data-node-id="I19997:52329;10685:6500;705:324" style={{ containerType: "size" }}>
+            <div className="flex-none h-[hypot(36.9158cqw,68.8647cqh)] rotate-[-26.25deg] skew-x-[1.96deg] w-[hypot(63.0842cqw,-31.1353cqh)]">
+              <div className="relative size-full" data-name="Element 145">
+                <div className="absolute inset-[-82.82%_-92.01%]">
+                  <img alt="" className="block max-w-none size-full" src={imgElement145} />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="absolute flex inset-[19.82%_0_11.05%_33.86%] items-center justify-center" data-node-id="I19997:52329;10685:6500;705:325" style={{ containerType: "size" }}>
+            <div className="flex-none h-[hypot(1.06035cqw,98.9396cqh)] rotate-[-0.59deg] skew-x-[0.05deg] w-[hypot(98.9396cqw,-1.06035cqh)]">
+              <div className="relative size-full" data-name="Element 144">
+                <div className="absolute inset-[-89.9%_-86.3%]">
+                  <img alt="" className="block max-w-none size-full" src={imgElement144} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="-translate-x-1/2 absolute content-stretch flex items-center left-1/2 px-[var(--sp-16,16px)] py-[var(--sp-08,8px)] top-[44px] w-[360px]" data-node-id="I19997:52329;10685:6501" data-name="Header">
+          <div className="content-stretch flex flex-[1_0_0] gap-[var(--sp-12,12px)] items-center min-w-px relative" data-node-id="I19997:52329;10685:6501;1263:10561" data-name="Text+img.container">
+            <div className="bg-[var(--neutral\/color-base-black,black)] relative rounded-[200px] shrink-0 size-[40px]" data-node-id="I19997:52329;10685:6501;1263:10562" data-name="Avatar" />
+            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-w-px not-italic relative whitespace-nowrap" data-node-id="I19997:52329;10685:6501;10240:11654" data-name="Text.v-stack">
+              <p className="font-['General_Sans:Semibold'] leading-[22px] overflow-hidden relative shrink-0 text-[#423d3e] text-[18px] text-ellipsis tracking-[-0.36px] w-full" data-node-id="I19997:52329;10685:6501;1263:10565">
+                Ana Smith
+              </p>
+              <p className="font-['General_Sans:Medium'] leading-[var(--line-height\/sm,16px)] overflow-hidden relative shrink-0 text-[#776e6f] text-[12px] text-ellipsis tracking-[var(--letter-spacing\/normal,0px)] w-full" data-node-id="I19997:52329;10685:6501;10240:11655">
+                @P2PTag
+              </p>
+            </div>
+          </div>
+          <div className="content-stretch flex gap-[var(--sp-08,8px)] items-center relative shrink-0" data-node-id="I19997:52329;10685:6501;1263:10566" data-name="Icon.stack">
+            <div className="content-stretch flex items-center justify-center px-[var(--sp-08,8px)] py-[8px] relative shrink-0 size-[32px]" data-node-id="I19997:52329;10685:6501;1263:10567" data-name="Icon.touchzone">
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="I19997:52329;10685:6501;1263:10568" data-name="shield-tick">
+                <div className="absolute inset-[4.45%_12.5%_4.74%_12.5%]" data-node-id="I19997:52329;10685:6501;1263:10568;6023:27297" data-name="Icon">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon2} />
+                </div>
+              </div>
+            </div>
+            <NotificationIndicator className="content-stretch flex gap-[10px] items-center justify-center px-[var(--sp-08,8px)] py-[8px] relative shrink-0 size-[32px]" />
+          </div>
+        </div>
+        <div className="absolute content-stretch flex flex-col gap-[24px] items-start left-[16px] top-[112px] w-[328px]" data-node-id="I19997:52329;10685:6502" data-name="Main Content">
+          <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6503" data-name="Transactions Section">
+            <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6504" data-name="Transactions Header Container">
+              <div className="content-stretch flex gap-[var(--sp-04,4px)] items-center relative shrink-0 w-[328px]" data-node-id="I19997:52329;10685:6505" data-name="_Total Balance Display">
+                <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-node-id="I19997:52329;10685:6505;8847:6773" data-name="Total balance">
+                  <div className="content-stretch flex gap-[var(--sp-04,4px)] items-center relative shrink-0 w-full" data-node-id="I19997:52329;10685:6505;8847:6774" data-name="Balance label">
+                    <p className="[word-break:break-word] font-['General_Sans:Semibold'] leading-[16px] not-italic relative shrink-0 text-[#776e6f] text-[12px] whitespace-nowrap" data-node-id="I19997:52329;10685:6505;8847:6775">
+                      Total balance
+                    </p>
+                    <div className="relative shrink-0 size-[14px]" data-node-id="I19997:52329;10685:6505;8847:6776" data-name="Help icon">
+                      <div className="absolute inset-0 overflow-clip" data-node-id="I19997:52329;10685:6505;8847:6776;43:1177" data-name="info-circle">
+                        <div className="absolute inset-[4.17%]" data-node-id="I19997:52329;10685:6505;8847:6776;43:1177;6023:27518" data-name="Icon">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon3} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="[word-break:break-word] font-['General_Sans:Semibold'] leading-[22px] not-italic relative shrink-0 text-[#423d3e] text-[18px] tracking-[-0.36px] w-full" data-node-id="I19997:52329;10685:6505;8847:6777">
+                    2,000,000.00 USD
+                  </p>
+                  <div className="content-stretch flex gap-[var(--sp-08,8px)] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6505;8847:6778" data-name="Account info container">
+                    <p className="[word-break:break-word] flex-[1_0_0] font-['General_Sans:Medium'] leading-[normal] min-w-px not-italic relative text-[#776e6f] text-[10px]" data-node-id="I19997:52329;10685:6505;8847:6779">{`All accounts `}</p>
+                  </div>
+                </div>
+                <button className="bg-white border border-[#c9c5c5] border-solid content-stretch cursor-pointer drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)] flex items-center justify-center p-[var(--sp-08,8px)] relative rounded-[var(--br-32,32px)] shrink-0" data-node-id="I19997:52329;10685:6505;8847:6785" data-name="Button[Mobile]">
+                  <div className="overflow-clip relative shrink-0 size-[20px]" data-node-id="I19997:52329;10685:6505;8847:6785;1774:10913" data-name="eye">
+                    <div className="absolute inset-[16.67%_4.81%_16.67%_4.82%]" data-node-id="I19997:52329;10685:6505;8847:6785;1774:10913;6023:27495" data-name="Icon">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon4} />
+                    </div>
+                  </div>
+                </button>
+              </div>
+              <div className="content-stretch flex gap-[12px] items-center relative shrink-0 w-full" data-node-id="I19997:52329;10685:6506" data-name="Transaction Item Container">
+                <CurrencyCardOnDesign className="content-stretch flex flex-col items-start relative shrink-0" />
+                <div className="content-stretch flex flex-col items-start relative shrink-0" data-node-id="I19997:52329;10685:6508" data-name="Currency Card_On Design">
+                  <div className="bg-white border border-[#f3f2f2] border-solid content-stretch flex flex-col gap-[var(--br-24,24px)] items-start overflow-clip p-[var(--sp-08,8px)] relative rounded-[var(--br-12,12px)] shrink-0 w-[193px]" data-node-id="I19997:52329;10685:6508;3877:59553" data-name="Currency Card">
+                    <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1383" data-name="Container">
+                      <div className="bg-[#fafafa] border border-[#e5e3e3] border-solid content-stretch flex items-center overflow-clip p-[var(--sp-04,4px)] relative rounded-[var(--br-16,16px)] shrink-0" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1384" data-name="_Currency_Tag">
+                        <div className="content-stretch flex gap-[4px] items-center relative shrink-0" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1384;8840:1969" data-name="Frame">
+                          <Us className="overflow-clip relative shrink-0 size-[16px]" />
+                          <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[normal] not-italic relative shrink-0 text-[#423d3e] text-[10px] whitespace-nowrap" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1384;8840:1971">
+                            Future fund
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex flex-col gap-[var(--sp-04,4px)] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1385" data-name="Container">
+                      <p className="[word-break:break-word] font-['General_Sans:Semibold'] leading-[28px] not-italic relative shrink-0 text-[#423d3e] text-[24px] w-full" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1386">
+                        0.00
+                      </p>
+                      <div className="content-stretch flex gap-[2px] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1387" data-name="Container">
+                        <div className="overflow-clip relative shrink-0 size-[14px]" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1388" data-name="trend-up-01">
+                          <div className="absolute bottom-1/4 left-[4.17%] right-[4.17%] top-1/4" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1388;8939:2489" data-name="Icon">
+                            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon5} />
+                          </div>
+                        </div>
+                        <p className="[word-break:break-word] flex-[1_0_0] font-['General_Sans:Medium'] leading-[normal] min-w-px not-italic relative text-[#309048] text-[10px]" data-node-id="I19997:52329;10685:6508;3877:59553;1316:1389">
+                          Earn up to 3%APY
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="content-stretch flex flex-col items-start relative shrink-0" data-node-id="I19997:52329;10685:6509" data-name="Currency Card_On Design">
+                  <div className="bg-white border border-[#f3f2f2] border-solid content-stretch flex flex-col gap-[var(--br-24,24px)] items-start overflow-clip p-[var(--sp-08,8px)] relative rounded-[var(--br-12,12px)] shrink-0 w-[193px]" data-node-id="I19997:52329;10685:6509;3877:59361" data-name="Currency Card">
+                    <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I19997:52329;10685:6509;3877:59361;8847:19049" data-name="Container">
+                      <div className="bg-[#fafafa] border border-[#e5e3e3] border-solid content-stretch flex items-center overflow-clip p-[var(--sp-04,4px)] relative rounded-[var(--br-16,16px)] shrink-0" data-node-id="I19997:52329;10685:6509;3877:59361;8847:19050" data-name="_Currency_Tag">
+                        <div className="content-stretch flex gap-[4px] items-center relative shrink-0" data-node-id="I19997:52329;10685:6509;3877:59361;8847:19050;8840:1969" data-name="Frame">
+                          <div className="relative shrink-0 size-[16px]" data-node-id="I19997:52329;10685:6509;3877:59361;8847:19050;8840:1970" data-name="Flag">
+                            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFlag} />
+                          </div>
+                          <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[normal] not-italic relative shrink-0 text-[#423d3e] text-[10px] whitespace-nowrap" data-node-id="I19997:52329;10685:6509;3877:59361;8847:19050;8840:1971">
+                            Personal account
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex flex-col gap-[var(--sp-04,4px)] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6509;3877:59361;8847:19051" data-name="Container">
+                      <p className="[word-break:break-word] font-['General_Sans:Semibold'] leading-[28px] not-italic relative shrink-0 text-[#423d3e] text-[24px] w-full" data-node-id="I19997:52329;10685:6509;3877:59361;8847:19052">
+                        1,000,000.00
+                      </p>
+                      <div className="content-stretch flex gap-[2px] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6509;3877:59361;8847:19053" data-name="Container">
+                        <p className="[word-break:break-word] flex-[1_0_0] font-['General_Sans:Medium'] leading-[normal] min-w-px not-italic relative text-[#776e6f] text-[10px]" data-node-id="I19997:52329;10685:6509;3877:59361;8847:19055">
+                          USDc account
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <EntityCard className="bg-white border-[#f3f2f2] border-[1.063px] border-solid content-stretch flex flex-col gap-[23px] h-[107px] items-start justify-end overflow-clip p-[var(--sp-08,8px)] relative rounded-[var(--br-12,12px)] shrink-0 w-[193px]" />
+              </div>
+              <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6511" data-name="Transaction Items Container">
+                <div className="content-stretch flex gap-[var(--sp-08,8px)] h-[44px] items-center relative shrink-0 w-full" data-node-id="I19997:52329;10685:6517" data-name="Freeze Card Actions Container">
+                  <div className="bg-[var(--primary\/filled\/bg\/default,#7a50f7)] content-stretch flex flex-[1_0_0] gap-[6px] h-[44px] items-center justify-center min-w-px overflow-clip px-[20px] py-[10px] relative rounded-[100px]" data-node-id="I19997:52329;10956:8628" data-name="Button">
+                    <div className="overflow-clip relative shrink-0 size-[20px]" data-node-id="I19997:52329;10956:8628;9642:12924" data-name="icon">
+                      <div className="absolute inset-[5.79%_5.8%_5.74%_5.74%]" data-node-id="I19997:52329;10956:8628;9642:12924;6099:27078" data-name="Icon">
+                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon6} />
+                      </div>
+                    </div>
+                    <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[var(--line-height\/md,20px)] not-italic relative shrink-0 text-[color:var(--primary\/filled\/text\/default,white)] text-[length:var(--font-size\/md,14px)] text-center tracking-[var(--letter-spacing\/normal,0px)] whitespace-nowrap" data-node-id="I19997:52329;10956:8628;9641:9866">
+                      Send
+                    </p>
+                  </div>
+                  <div className="bg-[#0d0a3f] content-stretch flex flex-[1_0_0] gap-[6px] h-[44px] items-center justify-center min-w-px overflow-clip px-[20px] py-[10px] relative rounded-[100px]" data-node-id="I19997:52329;10956:8620" data-name="Button">
+                    <div className="overflow-clip relative shrink-0 size-[20px]" data-node-id="I19997:52329;10956:8620;9642:12972" data-name="icon">
+                      <div className="absolute inset-[16.67%]" data-node-id="I19997:52329;10956:8620;9642:12972;5951:26979" data-name="Icon">
+                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon7} />
+                      </div>
+                    </div>
+                    <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[var(--line-height\/md,20px)] not-italic relative shrink-0 text-[color:var(--tertiary\/filled\/text\/default,white)] text-[length:var(--font-size\/md,14px)] text-center tracking-[var(--letter-spacing\/normal,0px)] whitespace-nowrap" data-node-id="I19997:52329;10956:8620;9641:9914">
+                      Add funds
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col gap-[var(--sp-08,8px)] items-center relative shrink-0" data-node-id="I19997:52329;10956:9753" data-name="Freeze Card Action">
+                    <div className="bg-white border border-[var(--gray-blue\/color-gray-blue-400,#d0d5dd)] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)] flex items-center justify-center p-[12px] relative rounded-[var(--br-32,32px)] shrink-0" data-node-id="I19997:52329;10956:9754" data-name="Button[Mobile]">
+                      <div className="overflow-clip relative shrink-0 size-[20px]" data-node-id="I19997:52329;10956:9754;1248:100995" data-name="dots-horizontal">
+                        <div className="absolute inset-[41.67%_12.5%]" data-node-id="I19997:52329;10956:9754;1248:100995;5951:26890" data-name="Icon">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon8} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I19997:52329;10956:9758" data-name="Card_Home_Transactions">
+              <div className="bg-white border border-[#f3f2f2] border-solid content-stretch flex flex-col gap-[var(--sp-16,16px)] items-start overflow-clip px-[16px] py-[var(--sp-16,16px)] relative rounded-bl-[20px] rounded-br-[20px] rounded-tl-[var(--br-20,20px)] rounded-tr-[var(--br-20,20px)] shrink-0 w-full" data-node-id="I19997:52329;10956:9759" data-name="Buttom Sheet History">
+                <div className="content-stretch flex flex-col gap-[var(--sp-04,4px)] items-center relative shrink-0 w-full" data-node-id="I19997:52329;10956:9760" data-name="Text.container">
+                  <div className="content-stretch flex gap-[8px] items-center justify-center relative shrink-0 w-full" data-node-id="I19997:52329;10956:9761" data-name="Transactions Header">
+                    <p className="[word-break:break-word] flex-[1_0_0] font-['General_Sans:Semibold'] leading-[22px] min-w-px not-italic relative text-[#423d3e] text-[16px]" data-node-id="I19997:52329;10956:9762">
+                      Transactions
+                    </p>
+                    <div className="content-stretch flex flex-col items-start relative shrink-0" data-node-id="I19997:52329;10956:9763" data-name="Link[Mobile]">
+                      <div className="content-stretch flex gap-[4px] items-center relative shrink-0" data-node-id="I19997:52329;10956:9763;1278:4117" data-name="Link">
+                        <div className="content-stretch flex flex-col items-start relative shrink-0" data-node-id="I19997:52329;10956:9763;1278:4119" data-name="Text">
+                          <p className="[text-decoration-skip-ink:none] [text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['General_Sans:Medium'] leading-[20px] not-italic relative shrink-0 text-[14px] text-[color:var(--purple-\(primary\)\/color-purple-500,#7a50f7)] text-center underline whitespace-nowrap" data-node-id="I19997:52329;10956:9763;1278:4120">
+                            See all
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-white content-stretch flex gap-[var(--sp-12,12px)] items-center relative shrink-0 w-full" data-node-id="I19997:52329;10956:9764" data-name="Money_mov_Cell">
+                  <div className="content-stretch flex flex-[1_0_0] gap-[var(--sp-12,12px)] items-center min-w-px relative" data-node-id="I19997:52329;10956:9764;2125:7777" data-name="Stack-H">
+                    <div className="bg-[#e8ffea] relative rounded-[100px] shrink-0 size-[40px]" data-node-id="I19997:52329;10956:9764;2125:7778" data-name="Featured icon[Mobile]">
+                      <div className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 overflow-clip size-[20px] top-1/2" data-node-id="I19997:52329;10956:9764;2125:7778;1320:2830" data-name="arrow-down-left">
+                        <div className="absolute inset-1/4" data-node-id="I19997:52329;10956:9764;2125:7778;1320:2830;6018:26870" data-name="Icon">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon9} />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-node-id="I19997:52329;10956:9764;2125:7779" data-name="Stack-Text">
+                      <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[20px] min-w-full not-italic overflow-hidden relative shrink-0 text-[14px] text-[color:var(--text\/primary,#1d2939)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="I19997:52329;10956:9764;2125:7780">
+                        COP deposit
+                      </p>
+                      <div className="content-stretch flex items-center justify-center max-w-[240px] relative rounded-[16px] shrink-0" data-node-id="I19997:52329;10956:9764;2125:7781" data-name="Color=Green / Success, Type=Default, Size=sm">
+                        <p className="[word-break:break-word] flex-[1_0_0] font-['General_Sans:Medium'] leading-[16px] min-w-px not-italic overflow-hidden relative text-[#137030] text-[12px] text-center text-ellipsis whitespace-nowrap" data-node-id="I19997:52329;10956:9764;2125:7781;1378:7665">
+                          Completed
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="content-stretch flex flex-col items-end relative shrink-0" data-node-id="I19997:52329;10956:9764;2125:7789" data-name="Text-v-Stack">
+                    <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[20px] not-italic relative shrink-0 text-[14px] text-[color:var(--green\/color-green-800,#027948)] text-right whitespace-nowrap" data-node-id="I19997:52329;10956:9764;2125:7790">
+                      9,000.00 USD
+                    </p>
+                    <div className="h-[16px] relative shrink-0 w-[81px]" data-node-id="I19997:52329;10956:9764;2125:7791" data-name="_Local Currency Value">
+                      <p className="[word-break:break-word] absolute font-['General_Sans:Regular'] inset-0 leading-[16px] not-italic text-[12px] text-[color:var(--text\/secondary,#475467)] text-right" data-node-id="I19997:52329;10956:9764;2125:7791;2075:49794">
+                        300.000 COP
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-white content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I19997:52329;10956:9765" data-name="Money_mov_Cell">
+                  <div className="content-stretch flex flex-[1_0_0] gap-[var(--sp-12,12px)] items-center min-w-px relative" data-node-id="I19997:52329;10956:9766" data-name="Stack-H">
+                    <div className="bg-[#fff3f0] relative rounded-[100px] shrink-0 size-[40px]" data-node-id="I19997:52329;10956:9767" data-name="Featured icon[Mobile]">
+                      <div className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 overflow-clip size-[20px] top-1/2" data-node-id="I19997:52329;10956:9767;1320:2830" data-name="arrow-narrow-up-right">
+                        <div className="absolute inset-[20.83%]" data-node-id="I19997:52329;10956:9767;1320:2830;6018:26845" data-name="Icon">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon10} />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-node-id="I19997:52329;10956:9768" data-name="Stack-Text">
+                      <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[20px] min-w-full not-italic overflow-hidden relative shrink-0 text-[#423d3e] text-[14px] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="I19997:52329;10956:9769">{`Amazon `}</p>
+                      <div className="content-stretch flex items-center justify-center max-w-[240px] relative rounded-[16px] shrink-0" data-node-id="I19997:52329;10956:9770" data-name="Badge-[Mobile]">
+                        <p className="[word-break:break-word] flex-[1_0_0] font-['General_Sans:Medium'] leading-[16px] min-w-px not-italic overflow-hidden relative text-[#137030] text-[12px] text-center text-ellipsis whitespace-nowrap" data-node-id="I19997:52329;10956:9770;1378:7665">
+                          Completed
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="content-stretch flex flex-col items-end relative shrink-0" data-node-id="I19997:52329;10956:9771" data-name="Text-v-Stack">
+                    <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[0] not-italic relative shrink-0 text-[#423d3e] text-[14px] text-right whitespace-nowrap" data-node-id="I19997:52329;10956:9772">
+                      <span className="leading-[20px] text-[#b00f0e]">-</span>
+                      <span className="leading-[20px]">90,000 [USD]</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col gap-[var(--sp-24,24px)] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6542" data-name="Card Activation Container">
+            <div className="content-stretch flex flex-col gap-[var(--sp-24,24px)] items-start relative shrink-0 w-full" data-node-id="I19997:52329;10685:6543" data-name="Card Activation Container">
+              <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="I19997:52329;10685:6544">
+                <div className="col-1 h-[27px] ml-0 mt-0 relative row-1 w-[328px]" data-node-id="I19997:52329;10685:6545" data-name="Text.container">
+                  <div className="absolute h-[22px] left-0 top-0 w-[328px]" data-node-id="I19997:52329;10685:6546" data-name="Investments Header">
+                    <p className="[word-break:break-word] absolute font-['General_Sans:Semibold'] leading-[22px] left-0 not-italic text-[#423d3e] text-[16px] top-0 whitespace-nowrap" data-node-id="I19997:52329;10685:6547">{`{{Name}}, access your paycheck now`}</p>
+                  </div>
+                  <div className="absolute h-[110px] left-0 top-[46px] w-[193px]" data-node-id="I19997:52329;10685:6548" data-name="Container" />
+                </div>
+                <div className="bg-white border border-[#f3f2f2] border-solid col-1 h-[78px] ml-0 mt-[35px] overflow-clip relative rounded-[var(--br-12,12px)] row-1 w-[328px]" data-node-id="I19997:52329;10685:6549" data-name="Banner">
+                  <div className="absolute h-[78px] left-[134px] top-[-1px] w-[193px]" data-node-id="I19997:52329;10685:6550" data-name="Visual">
+                    <div className="absolute h-[78px] left-[-135px] overflow-clip rounded-[12px] top-[-1px] w-[405px]" data-node-id="I19997:52329;10685:6551" data-name="gradient">
+                      <div className="absolute h-[78px] left-[-32px] top-0 w-[359px]" data-node-id="I19997:52329;10685:6552" data-name="background image">
+                        <div aria-hidden className="absolute inset-0 pointer-events-none">
+                          <img alt="" className="absolute max-w-none object-cover size-full" src={imgBackgroundImage} />
+                          <div className="absolute bg-size-[512px_512px] bg-top-left inset-0 mix-blend-overlay opacity-40" style={{ backgroundImage: `url("${imgBackgroundImage1}")` }} />
+                          <div className="absolute bg-gradient-to-l from-[79.3%] from-[rgba(243,244,246,0)] inset-0 to-[#f3f4f6]" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute flex h-[83.754px] items-center justify-center left-[-43px] top-[-68px] w-[84.14px]" data-node-id="I19997:52329;10685:6553">
+                    <div className="flex-none rotate-[-45.81deg]">
+                      <div className="bg-[rgba(151,71,255,0.66)] blur-[33.95px] h-[69px] relative rounded-[var(--br-100,99999px)] w-[49.731px]" />
+                    </div>
+                  </div>
+                  <div className="absolute left-[230px] size-[96px] top-[-1px]" data-node-id="I19997:52329;10685:6554" data-name="image 919">
+                    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                      <img alt="" className="absolute h-[119.12%] left-[-10.24%] max-w-none top-[-8.33%] w-[118.54%]" src={imgImage919} />
+                    </div>
+                  </div>
+                  <div className="absolute h-[25px] left-[20px] top-[8px] w-[152px]" data-node-id="I19997:52329;10685:6555">
+                    <p className="[word-break:break-word] absolute font-['General_Sans:Semibold'] leading-[24.588px] left-0 not-italic text-[#423d3e] text-[18.441px] top-0 whitespace-nowrap" data-node-id="I19997:52329;10685:6556">
+                      Need extra cash?
+                    </p>
+                  </div>
+                  <div className="absolute bg-[#9747ff] content-stretch drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)] flex gap-[8px] items-center justify-center left-[8px] px-[var(--sp-08,8px)] py-[6px] rounded-[var(--br-32,32px)] top-[38px] w-[177px]" data-node-id="I19997:52329;10685:6557" data-name="Button[Mobile]">
+                    <div className="[word-break:break-word] flex flex-col font-['General_Sans:Semibold'] justify-center leading-[0] not-italic relative shrink-0 text-[10px] text-center text-white whitespace-nowrap" data-node-id="I19997:52329;10685:6557;1774:10896">
+                      <p className="leading-[normal]">Request now</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <Placeholder className="bg-[#eff1f3] h-[95px] overflow-clip relative rounded-[var(--br-08,8px)] shrink-0 w-[328px]" />
+          </div>
+        </div>
+        <OntopIsologo className="-translate-x-1/2 absolute h-[32px] left-[calc(50%-0.5px)] overflow-clip top-[828px] w-[45px]" />
+        <div className="-translate-x-1/2 absolute bg-white border-[#e5e3e3] border-solid border-t bottom-[20px] content-stretch flex flex-col items-center left-1/2 overflow-clip w-[360px]" data-node-id="I19997:52329;10685:6561" data-name="Navigation-Bar">
+          <div className="content-stretch cursor-pointer flex items-center justify-between relative shrink-0 w-full" data-node-id="I19997:52329;10685:6561;1284:44" data-name="Container-Icons">
+            <button className="border-[var(--purple-\(primary\)\/color-purple-500,#7a50f7)] border-solid border-t-3 content-stretch flex flex-[1_0_0] flex-col gap-[var(--sp-04,4px)] h-[64px] items-center justify-center min-w-px py-[var(--sp-08,8px)] relative" data-node-id="I19997:52329;10685:6561;1284:45" data-name="_Icon.container">
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="I19997:52329;10685:6561;1284:45;1279:5634" data-name="home-05">
+                <div className="absolute inset-[5.28%_8.33%_8.33%_8.33%]" data-node-id="I19997:52329;10685:6561;1284:45;1279:5634;6023:27515" data-name="Icon">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon11} />
+                </div>
+              </div>
+              <p className="[word-break:break-word] font-['General_Sans:Medium'] leading-[16px] min-w-full not-italic relative shrink-0 text-[12px] text-[color:var(--purple-\(primary\)\/color-purple-500,#7a50f7)] text-center w-[min-content]" data-node-id="I19997:52329;10685:6561;1284:45;1279:5635">
+                Home
+              </p>
+            </button>
+            <button className="content-stretch flex flex-[1_0_0] flex-col gap-[var(--sp-04,4px)] h-[64px] items-center justify-center min-w-px py-[var(--sp-08,8px)] relative" data-node-id="I19997:52329;10685:6561;1284:109" data-name="_Icon.container">
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="I19997:52329;10685:6561;1284:109;1279:5606" data-name="credit-card-02">
+                <div className="absolute inset-[16.67%_4.17%]" data-node-id="I19997:52329;10685:6561;1284:109;1279:5606;6022:26842" data-name="Icon">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon12} />
+                </div>
+              </div>
+            </button>
+            <button className="content-stretch flex flex-[1_0_0] flex-col gap-[var(--sp-04,4px)] h-[64px] items-center justify-center min-w-px py-[var(--sp-08,8px)] relative" data-node-id="I19997:52329;10685:6561;1284:115" data-name="_Icon.container">
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="I19997:52329;10685:6561;1284:115;1279:5606" data-name="switch-horizontal-01">
+                <div className="absolute inset-[8.33%_12.5%]" data-node-id="I19997:52329;10685:6561;1284:115;1279:5606;6018:26925" data-name="Icon">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon13} />
+                </div>
+              </div>
+            </button>
+            <button className="content-stretch flex flex-[1_0_0] flex-col gap-[var(--sp-04,4px)] h-[64px] items-center justify-center min-w-px py-[var(--sp-08,8px)] relative" data-node-id="I19997:52329;10685:6561;1284:48" data-name="_Icon.container">
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="I19997:52329;10685:6561;1284:48;1279:5606" data-name="rocket-02">
+                <div className="absolute inset-[4.17%_4.17%_6.25%_6.25%]" data-node-id="I19997:52329;10685:6561;1284:48;1279:5606;6023:27106" data-name="Icon">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon14} />
+                </div>
+              </div>
+            </button>
+            <button className="content-stretch flex flex-[1_0_0] flex-col gap-[var(--sp-04,4px)] h-[64px] items-center justify-center min-w-px py-[var(--sp-08,8px)] relative" data-node-id="I19997:52329;10685:6561;8835:2149" data-name="_Icon.container">
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="I19997:52329;10685:6561;8835:2149;8835:2138" data-name="stars-01">
+                <div className="absolute inset-[4.17%]" data-node-id="I19997:52329;10685:6561;8835:2149;8835:2138;6023:27036" data-name="Icon">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon15} />
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div className="-translate-x-1/2 absolute bg-white bottom-0 h-[20px] left-1/2 w-[360px]" data-node-id="I19997:52329;10685:6562" data-name="Home indicator">
+          <div className="-translate-x-1/2 absolute bg-black bottom-[8px] h-[5px] left-1/2 rounded-[100px] w-[134px]" data-node-id="I19997:52329;10685:6562;307:1465" data-name="Home Indicator" />
+        </div>
+        <StatusBar className="absolute h-[44px] left-0 top-0 w-[360px]" />
+      </div>
+      <div className="-translate-x-1/2 absolute bg-[var(--toast\/bg\/success,#101828)] content-stretch drop-shadow-[0px_12px_8px_rgba(13,12,12,0.08),0px_4px_3px_rgba(13,12,12,0.03)] flex gap-[var(--sp-12,12px)] items-center justify-center left-1/2 p-[var(--sp-12,12px)] rounded-[var(--br-100,99999px)] top-[40px]" data-node-id="19997:52998" data-name="Toast">
+        <div className="bg-[var(--toast\/badge\/success\/bg,#f6fef9)] relative rounded-[var(--br-32,32px)] shrink-0 size-[40px]" data-node-id="I19997:52998;10242:13960" data-name="Icon.Label">
+          <div className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 overflow-clip size-[24px] top-1/2" data-node-id="I19997:52998;10242:13961" data-name="check-circle">
+            <div className="absolute inset-[4.17%]" data-node-id="I19997:52998;10242:13961;6086:26874" data-name="Icon">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon16} />
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-row items-center self-stretch" data-node-id="I19997:52998;10242:13962">
+          <div className="content-stretch flex flex-col h-full items-start justify-center relative shrink-0" data-name="Content">
+            <div className="[word-break:break-word] flex flex-col font-['General_Sans:Regular'] justify-center leading-[0] max-h-[40px] not-italic overflow-hidden relative shrink-0 text-[14px] text-[color:var(--toast\/text,white)] text-ellipsis w-full" data-node-id="I19997:52998;10242:13963">
+              <p className="leading-[20px]">15.00 USDc added to your balance</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.These styles are contained in the design: Text/Secondary (700-grey): #423D3E, Title/Title md: Font(family: "General Sans", style: Semibold, size: 18, weight: 600, lineHeight: 22, letterSpacing: -2), Text/Tertiary (500-grey): #776E6F, Body/sm/md: Font(family: "General Sans", style: Medium, size: font-size/sm, weight: 500, lineHeight: line-height/sm, letterSpacing: letter-spacing/normal), Grey/700: #423D3E, Red/500: #D93128, Caption/sm: Font(family: "General Sans", style: Semibold, size: 12, weight: 600, lineHeight: 16, letterSpacing: 0), Tittle/Title md Semib: Font(family: "General Sans", style: Semibold, size: 18, weight: 600, lineHeight: 22, letterSpacing: -2), Body/xs/Medium: Font(family: "General Sans", style: Medium, size: 10, weight: 500, lineHeight: 100, letterSpacing: 0), Grey/600: #5D5657, Base/White: #FFFFFF, Grey/300: #C9C5C5, Shadows/xs: Effect(type: DROP_SHADOW, color: #0D0C0C0D, offset: (0, 1), radius: 2, spread: 0), Grey/050: #FAFAFA, Grey/200: #E5E3E3, Headline/Headline md: Font(family: "General Sans", style: Semibold, size: 24, weight: 600, lineHeight: 28, letterSpacing: 0), Grey/100: #F3F2F2, Green/500: #309048, Body/md/md: Font(family: "General Sans", style: Medium, size: font-size/md, weight: 500, lineHeight: line-height/md, letterSpacing: letter-spacing/normal), Blue-russian/700: #0D0A3F, Tittle/Tittle sm Semib: Font(family: "General Sans", style: Semibold, size: 16, weight: 600, lineHeight: 22, letterSpacing: 0), Link/md: Font(family: "General Sans", style: Medium, size: 14, weight: 500, lineHeight: 20, letterSpacing: 0), Green/50: #E8FFEA, Body/md/Medium: Font(family: "General Sans", style: Medium, size: 14, weight: 500, lineHeight: 20, letterSpacing: 0), Green/600: #137030, Body/sm/Medium: Font(family: "General Sans", style: Medium, size: 12, weight: 500, lineHeight: 16, letterSpacing: 0), Body/sm/Regular: Font(family: "General Sans", style: Regular, size: 12, weight: 400, lineHeight: 16, letterSpacing: 0), Red/50: #FFF3F0, Grey/400: #A7A0A1, Gradients/Gradient-Atlas: , Label Color/Light/Primary: #000000, Base/Black: #000000, Body/md/Regular: Font(family: "General Sans", style: Regular, size: 14, weight: 400, lineHeight: 20, letterSpacing: 0), Shadows/lg: Effect(type: DROP_SHADOW, color: #0D0C0C08, offset: (0, 4), radius: 6, spread: -2); Effect(type: DROP_SHADOW, color: #0D0C0C14, offset: (0, 12), radius: 16, spread: -4).Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## Avatar
+**Node ID:** 1:1817
+
+**Documentation:**
+- [https://ontop-library.web.app/avatar-docs](https://ontop-library.web.app/avatar-docs)
+
+## Help icon
+**Node ID:** 17:2262
+
+**Documentation:**
+- [https://ontop-library.web.app/tooltip-docs](https://ontop-library.web.app/tooltip-docs)
+
+## Button[Mobile]
+**Node ID:** 318:41146
+
+**Documentation:**
+- [https://ontop-library.web.app/button-docs](https://ontop-library.web.app/button-docs)
+
+## Currency Card
+**Node ID:** 604:9438
+
+A card component for displaying currency information with a flag icon, currency tag, amount, and optional label with icon. Includes an empty state with an 'Add new account' action button. Supports default and pressed interaction states.
+
+## Hierarchy=Primary, Variant=Filled, State=default, Size=md, Type=Icon + Text
+**Node ID:** 15581:39092
+
+Primary hierarchy · Filled variant · default state. Tokens: Primary/Filled/bg/default, Primary/Filled/text/default
+
+## Button
+**Node ID:** 15581:39091
+
+3 hierarchies × 3 variants × 5 states (default/hover/pressed/disabled/loading) × 3 sizes = 135 variants. All tokens aliased to Color System (Foundations). Loading = visually identical to disabled.
+
+## Hierarchy=Tertiary, Variant=Filled, State=default, Size=md, Type=Icon + Text
+**Node ID:** 15581:39164
+
+Tertiary hierarchy · Filled variant · default state. Tokens: Tertiary/Filled/bg/default, Tertiary/Filled/text/default
+
+## Link[Mobile]
+**Node ID:** 1:5090
+
+textlink,
+
+**Documentation:**
+- [https://ontop-library.web.app/text-link-docs](https://ontop-library.web.app/text-link-docs)
+
+## Featured icon[Mobile]
+**Node ID:** 1:3189
+
+**Documentation:**
+- [https://ontop-library.web.app/icon-docs](https://ontop-library.web.app/icon-docs)
+
+## HomeIndicator
+**Node ID:** 1:13084
+
+**Documentation:**
+- [https://developer.apple.com/design/human-interface-guidelines/ios/bars/status-bars/](https://developer.apple.com/design/human-interface-guidelines/ios/bars/status-bars/)
+
+## Type=Success
+**Node ID:** 15608:15008
+
+🏷️ Info alert with icon & title & description ℹ️ Use info alerts to guide a user’s attention to relevant details, but keep it focused and related to the topic on the screen. 🔎 get desktop info alert with title and icon and description
+
+## Toast
+**Node ID:** 15608:15006
+
+COMPONENT: Toast PURPOSE: Transient feedback notification overlay. Always appears on a dark background regardless of the app's current color mode — the dark container provides contrast and visual separation from screen content. WHEN TO USE: ✅ Confirmation of user actions (file saved, payment sent) ✅ System status updates (connection lost, sync complete) ✅ Errors that require immediate attention ✅ Brief informational messages ❌ Not for persistent alerts — use Banner or inline error states VARIANTS (Type=): Base → General purpose — neutral dark badge Success → Positive outcome — green badge Informative → Context/info — blue badge Warning → Caution — yellow badge Error → Failure — red badge ANATOMY: Container → 328×64px pill (cr=99999), always dark (GB-900) Badge → 40×40px icon container, per-type semantic color Title text → 14px Regular, white Close (×) → 20×20px, white BEHAVIOR: · Auto-dismisses after 3–5 seconds · Can be dismissed manually via × icon · Appears at bottom of screen, above nav bar · Stacks vertically if multiple toasts active (max 3) COLOR TOKENS: Toast/Color Single mode — always dark. Badge colors alias to semantic Color System tokens.Images and SVGs will be stored as constants, e.g. const image = 'https://www.figma.com/api/mcp/asset/550e8400-e29b-41d4-a716-446655440000.png'. These constants will be used in the code as the source for the image, ex: <img src={image} />. Image assets are stored on a remote server for 7 days and can be fetched using the provided URLs until they expire.

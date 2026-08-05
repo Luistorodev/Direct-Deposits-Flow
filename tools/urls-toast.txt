@@ -1,0 +1,2 @@
+https://www.figma.com/api/mcp/asset/0920c90a-89bd-428a-a111-bd245cdac2da.svg toast-check
+https://www.figma.com/api/mcp/asset/6f666a33-3340-4d8b-93ab-9b7b245bb447.svg toast-alert
