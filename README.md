@@ -15,6 +15,16 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
+## Deploy
+
+`vercel.json` at the repo root points Vercel at the `app/` subfolder: install and
+build run there, and `app/dist` is what gets served. Nothing else to configure —
+no backend, no env vars.
+
+Leave the Vercel project's **Root Directory** empty. If it's set to `app`, Vercel
+reads the config from inside that folder and this root file is ignored (which is
+fine, but then the settings have to be right in the dashboard instead).
+
 ## Harness
 
 | Control | What it does |
