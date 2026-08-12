@@ -14,26 +14,28 @@ import {
 /** Detalle Transacción — nodes 19997:53301 (completed), 19999:55580 (failed)
  *  and 20081:345224 / 20081:345462 (COP variants). One template, keyed by the
  *  flow's status. */
+/** The featured icon reads "money in", so its tint is the same green in every
+ *  state — only the status label changes colour. (The Fallido frame,
+ *  19999:55580, draws the green circle too.) */
+const IN_TINT = 'bg-[#ecfdf3]'
+
 const TONE: Record<
   TxStatus,
-  { tint: string; sign: string; signColor: string; status: string; statusColor: string }
+  { sign: string; signColor: string; status: string; statusColor: string }
 > = {
   completed: {
-    tint: 'bg-[#ecfdf3]',
     sign: '+ ',
     signColor: 'text-[#027948]',
     status: 'Completed',
     statusColor: 'text-[#137030]',
   },
   processing: {
-    tint: 'bg-[#f5f8ff]',
     sign: '',
     signColor: '',
     status: 'Processing',
     statusColor: 'text-[#374dc6]',
   },
   failed: {
-    tint: 'bg-danger-tint',
     sign: '',
     signColor: '',
     status: 'Failed',
@@ -42,10 +44,10 @@ const TONE: Record<
 }
 
 export function TransactionDetail() {
-  const { amountRaw, method, status, entry } = useFlow()
+  const { amountRaw, method, status, entry, rateTick } = useFlow()
   const dispatch = useDispatch()
   const m = method ?? 'cop'
-  const { send, receive, rate, fee } = quote(m, amountRaw, entry)
+  const { send, receive, rate, fee } = quote(m, amountRaw, entry, rateTick)
   const source = CURRENCY[m]
   const tone = TONE[status]
 
@@ -62,7 +64,7 @@ export function TransactionDetail() {
           {/* Header block */}
           <div className="flex w-full flex-col items-center gap-[4px]">
             <div className="flex w-full flex-col items-center gap-[4px]">
-              <div className={`relative size-[60px] rounded-[100px] ${tone.tint}`}>
+              <div className={`relative size-[60px] rounded-[100px] ${IN_TINT}`}>
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                   <Icon name="arrow-narrow-down-left" />
                 </div>

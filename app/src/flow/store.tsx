@@ -20,12 +20,15 @@ export const INITIAL: FlowState = {
   amountRaw: '',
   entry: 'send',
   bank: null,
+  rateTick: 0,
   status: 'processing',
   toast: null,
   loadingQuote: false,
   rpAmountRaw: '',
   rpCreating: false,
   rpTab: 'awaiting',
+  rpQuery: '',
+  rpEmpty: false,
   notification: 'usd',
   depositInFeed: false,
 }
@@ -94,6 +97,7 @@ function reducer(state: FlowState, action: Action): FlowState {
         state.amountRaw,
         state.entry,
         action.entry,
+        state.rateTick,
       )
       return { ...state, entry: action.entry, amountRaw: converted }
     }
@@ -105,9 +109,14 @@ function reducer(state: FlowState, action: Action): FlowState {
       return { ...state, rpCreating: action.value }
     case 'set-rp-tab':
       return { ...state, rpTab: action.tab }
+    case 'set-rp-query':
+      return { ...state, rpQuery: action.value }
 
     case 'pick-bank':
       return { ...state, bank: action.bank, sheet: null }
+
+    case 'requote':
+      return { ...state, rateTick: state.rateTick + 1 }
 
     case 'set-status':
       return { ...state, status: action.status }

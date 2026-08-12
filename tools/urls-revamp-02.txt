@@ -1,0 +1,8 @@
+# Request-payment emails: Email (20229:17232) and Email Link Expirado (20229:17293)
+https://www.figma.com/api/mcp/asset/09a485ef-ae77-4dfc-9727-e20296ed82dc.png email-hero-placeholder
+https://www.figma.com/api/mcp/asset/a2736184-d97e-4b32-8d33-b84d83fc5627.svg ontop-logo-white
+https://www.figma.com/api/mcp/asset/1bb7bab3-bb2f-46a0-a1a6-e3c44e4db147.svg ontop-isologo-white
+https://www.figma.com/api/mcp/asset/ebed6830-aae8-4b30-b593-9df8620eb69b.svg social-globe
+https://www.figma.com/api/mcp/asset/6b4c2b16-68c4-4b59-9053-1c8e704687e2.svg social-linkedin
+https://www.figma.com/api/mcp/asset/8cd561bf-4ada-4de1-b0fd-1b01b2955965.svg social-instagram
+https://www.figma.com/api/mcp/asset/46ef5ca9-b006-4093-b5c3-e5bd6bf22cea.svg social-x

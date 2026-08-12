@@ -12,6 +12,83 @@ import {
 
 export const PAY_LINK = 'ontop.com/pay/x7k2m9'
 
+/** "btnsheet-qr" (10399:65793) — the block the QR screen and the link-detail
+ *  bottom sheet both draw: the amount and its reference, the QR card, then the
+ *  link / expiry card with the Share link CTA. Both places instance the same
+ *  Figma component, so they share this one. */
+export function RequestLinkPanel({
+  amount,
+  reference,
+  expires = 'Dec 27 at 6:45 PM',
+  onCopy,
+  onShare,
+}: {
+  /** Already formatted, because the two frames label it differently. */
+  amount: string
+  reference: string
+  expires?: string
+  onCopy: () => void
+  onShare: () => void
+}) {
+  return (
+    <div className="flex w-full flex-col items-center gap-[12px]">
+      <div className="flex w-full flex-col items-center gap-[2px] overflow-clip text-center">
+        <p className="w-full text-[32px] leading-none font-semibold text-[#0d0c0c]">
+          {amount}
+        </p>
+        <p className="w-full text-[14px] leading-none text-warm-ink">
+          {reference}
+        </p>
+      </div>
+
+      {/* QR card */}
+      <div className="flex items-center rounded-[20px] border border-line-soft bg-white p-[12px] drop-shadow-[0px_12px_8px_rgba(13,12,12,0.08),0px_4px_3px_rgba(13,12,12,0.03)]">
+        <img
+          alt="Payment QR code"
+          src="/figma/qr-code.png"
+          className="size-[161px] rounded-tl-[20px] rounded-tr-[20px] rounded-br-[8px] rounded-bl-[1px] object-cover"
+        />
+      </div>
+      <p className="w-full text-center text-[12px] leading-[16px] text-[#344054]">
+        Scan to pay
+      </p>
+
+      {/* Link card */}
+      <div className="flex w-full flex-col items-start gap-[10px] overflow-clip rounded-[16px] border border-line bg-white p-[12px]">
+        <div className="flex w-full items-center justify-center">
+          <div className="flex min-w-0 flex-1 flex-col items-start text-[14px] leading-[20px] font-medium">
+            <p className="w-full text-ink">Payment link</p>
+            <p className="w-full truncate text-[#004eeb]">{PAY_LINK}</p>
+          </div>
+          <button
+            onClick={onCopy}
+            aria-label="Copy link"
+            className="flex shrink-0 items-center justify-center overflow-clip rounded-[32px] p-[8px] drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)] transition active:bg-canvas"
+          >
+            <Icon name="copy-06" />
+          </button>
+        </div>
+
+        <div className="flex w-full items-center justify-center gap-[24px]">
+          <div className="flex min-w-0 flex-1 flex-col items-start text-[14px] leading-[20px] font-medium">
+            <p className="w-full text-ink">Expires</p>
+            <p className="w-full text-muted">{expires}</p>
+          </div>
+        </div>
+
+        <p className="w-full text-[12px] leading-[14px] text-warm-ink">
+          The exact amount in Colombian pesos is set when they open the link.
+        </p>
+
+        <PrimaryButton size="md" onClick={onShare}>
+          <img alt="" src="/figma/share-07-btn.svg" className="size-[20px]" />
+          Share link
+        </PrimaryButton>
+      </div>
+    </div>
+  )
+}
+
 /** Request Payment / QR y Link de Pago — node 20023:24210, with the share
  *  sheet (20023:24290) and the copied toast (20023:24374) layered on top. */
 export function RequestQr() {
@@ -49,66 +126,12 @@ export function RequestQr() {
 
       <ScreenBody>
         <div className="flex flex-col items-center gap-[12px] px-[16px] pt-[16px] pb-[16px]">
-          <div className="flex w-full flex-col items-center gap-[2px] overflow-clip text-center">
-            <p className="w-full text-[32px] leading-none font-semibold text-[#0d0c0c]">
-              {formatAmount(amount, 0)} USDc
-            </p>
-            <p className="w-full text-[14px] leading-none text-warm-ink">
-              Request #01
-            </p>
-          </div>
-
-          {/* QR card */}
-          <div className="flex items-center rounded-[20px] border border-line-soft bg-white p-[12px] drop-shadow-[0px_12px_8px_rgba(13,12,12,0.08),0px_4px_3px_rgba(13,12,12,0.03)]">
-            <img
-              alt="Payment QR code"
-              src="/figma/qr-code.png"
-              className="size-[161px] rounded-tl-[20px] rounded-tr-[20px] rounded-br-[8px] rounded-bl-[1px] object-cover"
-            />
-          </div>
-          <p className="w-full text-center text-[12px] leading-[16px] text-[#344054]">
-            Scan to pay
-          </p>
-
-          {/* Link card */}
-          <div className="flex w-full flex-col items-start gap-[10px] overflow-clip rounded-[16px] border border-line bg-white p-[12px]">
-            <div className="flex w-full items-center justify-center">
-              <div className="flex min-w-0 flex-1 flex-col items-start text-[14px] leading-[20px] font-medium">
-                <p className="w-full text-ink">Payment link</p>
-                <p className="w-full truncate text-[#004eeb]">{PAY_LINK}</p>
-              </div>
-              <button
-                onClick={copy}
-                aria-label="Copy link"
-                className="flex shrink-0 items-center justify-center overflow-clip rounded-[32px] p-[8px] drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)] transition active:bg-canvas"
-              >
-                <Icon name="copy-06" />
-              </button>
-            </div>
-
-            <div className="flex w-full items-center justify-center gap-[24px]">
-              <div className="flex min-w-0 flex-1 flex-col items-start text-[14px] leading-[20px] font-medium">
-                <p className="w-full text-muted">Expires</p>
-                <p className="w-full text-ink">Dec 27 at 6:45 PM</p>
-              </div>
-            </div>
-
-            <p className="w-full text-[12px] leading-[14px] text-warm-ink">
-              The exact amount in Colombian pesos is set when they open the link.
-            </p>
-
-            <PrimaryButton
-              size="md"
-              onClick={() => dispatch({ type: 'open-sheet', sheet: 'rp-share' })}
-            >
-              <img
-                alt=""
-                src="/figma/share-07-btn.svg"
-                className="size-[20px]"
-              />
-              Share link
-            </PrimaryButton>
-          </div>
+          <RequestLinkPanel
+            amount={`${formatAmount(amount, 0)} USDc`}
+            reference="Request #01"
+            onCopy={copy}
+            onShare={() => dispatch({ type: 'open-sheet', sheet: 'rp-share' })}
+          />
         </div>
       </ScreenBody>
 
@@ -135,9 +158,10 @@ export function RequestQr() {
 }
 
 /** Request Payment / Compartir Link — the OS share sheet (node 20023:24290).
+ *  Exported because the link-detail sheet shares the same Share link CTA.
  *  It is system chrome, so the targets are rendered generically rather than
  *  lifted from the design's pasted screenshot. */
-function ShareSheet({
+export function ShareSheet({
   open,
   onClose,
   onCopy,

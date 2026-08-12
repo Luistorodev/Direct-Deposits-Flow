@@ -22,6 +22,10 @@ export type JumpGroup = {
 
 const BANK = { id: 'bancolombia', name: 'Bancolombia', account: '••••4271' }
 
+/** Manage-screen jumps share these, so landing on a populated frame after an
+ *  empty-state one clears the search and puts the rows back. */
+const RP_LIST = { rpQuery: '', rpEmpty: false }
+
 export const FLOW_MAP: JumpGroup[] = [
   {
     group: 'Entry',
@@ -149,7 +153,9 @@ export const FLOW_MAP: JumpGroup[] = [
       {
         id: 'dash-processing',
         label: 'Home / Toast Depósito en Proceso',
-        node: '19997:52098',
+        // Redrawn on the revamped Dashboard/Home; the old 19997:52098 frame
+        // was deleted from the section.
+        node: '20339:32336',
         built: true,
         patch: {
           screen: 'dashboard',
@@ -301,6 +307,20 @@ export const FLOW_MAP: JumpGroup[] = [
         built: true,
         patch: { screen: 'email-preview', notification: 'cop' },
       },
+      {
+        id: 'email-rp-link',
+        label: 'Email / Link de Pago Guardado',
+        node: '20229:17232',
+        built: true,
+        patch: { screen: 'email-preview', notification: 'rp-link' },
+      },
+      {
+        id: 'email-rp-expired',
+        label: 'Email / Link Expirado',
+        node: '20229:17293',
+        built: true,
+        patch: { screen: 'email-preview', notification: 'rp-expired' },
+      },
     ],
   },
   {
@@ -357,21 +377,52 @@ export const FLOW_MAP: JumpGroup[] = [
         label: 'Request Payment / Gestionar Links (Awaiting)',
         node: '20025:24671',
         built: true,
-        patch: { screen: 'rp-manage', rpTab: 'awaiting' },
+        patch: { screen: 'rp-manage', rpTab: 'awaiting', ...RP_LIST },
       },
       {
         id: 'rp-detail',
         label: 'Request Payment / Detalle Link (Bottom Sheet)',
         node: '20025:24763',
         built: true,
-        patch: { screen: 'rp-manage', rpTab: 'awaiting', sheet: 'rp-link-detail' },
+        patch: {
+          screen: 'rp-manage',
+          rpTab: 'awaiting',
+          sheet: 'rp-link-detail',
+          ...RP_LIST,
+        },
       },
       {
         id: 'rp-history',
         label: 'Request Payment / Historial Solicitudes (Past)',
         node: '20080:65798',
         built: true,
-        patch: { screen: 'rp-manage', rpTab: 'past' },
+        patch: { screen: 'rp-manage', rpTab: 'past', ...RP_LIST },
+      },
+      {
+        id: 'rp-manage-empty',
+        label: 'Request Payment / Empty State',
+        node: '20339:32868',
+        built: true,
+        patch: {
+          screen: 'rp-manage',
+          rpTab: 'awaiting',
+          rpQuery: '',
+          rpEmpty: true,
+        },
+      },
+      {
+        id: 'rp-no-results',
+        label: 'Request Payment / Empty State (sin resultados)',
+        node: '20339:32984',
+        built: true,
+        patch: {
+          screen: 'rp-manage',
+          rpTab: 'awaiting',
+          // The seeded rows include an $8,000.00 link, so the frame's query
+          // only comes up empty with the list emptied too.
+          rpQuery: '8,000',
+          rpEmpty: true,
+        },
       },
     ],
   },

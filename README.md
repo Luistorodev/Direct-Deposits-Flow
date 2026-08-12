@@ -71,16 +71,16 @@ It appears in the debug menu automatically.
 
 ## Status
 
-All 36 frames of the "Direct Deposits V2" section are reachable — every entry in
-the debug menu is live, keyed by its real Figma node id.
+Every frame of the "Direct Deposits V2" section is reachable — each entry in the
+debug menu is live, keyed by its real Figma node id.
 
-The 36 frames collapse into 14 components, because Figma draws each *state* as
+The frames collapse into 14 components, because Figma draws each *state* as
 its own frame while the app has one screen with several states:
 
 | Component | Frames it covers |
 | --- | --- |
 | `Dashboard` | Principal, Toast en Proceso / Fallido / Completado, Depósito Completado, Post-Depósito |
-| ↳ | What differs between those frames is the feed and the balance, so `depositInFeed` + `status` drive it. Default is the fresh 0.00 account the Principal frame draws; the balance grows once a deposit completes. |
+| ↳ | What differs between those frames is the feed and the balance, so `depositInFeed` + `status` drive it. The account starts at the 3,390.50 USD the revamped frames draw (2,150.00 payroll + 1,240.50 USDc) and grows once a deposit completes. |
 | `AddFunds` | Método de Fondeo + Bottom Sheet Opciones COP |
 | `Amount` | Skeleton, Monto Vacío, Monto Ingresado, Alerta Límite |
 | `UsdcExplainer` | Overlay Explicación Conversión USDc |
@@ -89,10 +89,10 @@ its own frame while the app has one screen with several states:
 | `TransactionDetail` | Completado, Fallido, COP Completado ×2 |
 | `RequestAmount` | Monto Vacío, Monto Ingresado, Creando Link |
 | `RequestQr` | QR y Link, Compartir Link, Link Copiado |
-| `RequestManage` | Gestionar Links, Detalle Link sheet, Historial |
+| `RequestManage` | Gestionar Links, Detalle Link sheet, Historial, Empty State, Empty State sin resultados |
 | `SendMoneyOnboarding` | Onboarding Transferencia |
 | `PushPreview` | Push USD + COP |
-| `EmailPreview` | Email USD + COP |
+| `EmailPreview` | Email USD + COP, Link de Pago Guardado, Link Expirado |
 
 ## Interactions worth poking at
 
@@ -109,6 +109,23 @@ its own frame while the app has one screen with several states:
   current value so the number doesn't reset. Over-limit still raises the dark
   toast. `entry` in `FlowState` holds the direction; `money.ts` quotes from
   whichever side was typed.
+- **The rate hold on Review** — the quoted rate is good for 60s. A chip
+  centred directly above the swipe counts it down (blue under 10s) over a line
+  saying the rate will refresh on its own, so the countdown is in view at the
+  moment of commitment. At zero the rate is
+  **re-quoted in place**: the summary row goes to a skeleton for 600ms, the swipe is
+  disarmed for exactly that window so nothing can be confirmed against a rate
+  that is being replaced, the dark toast says "Exchange rate updated", and the
+  hold restarts.
+
+  Deliberately *not* a bounce back to the amount screen: nothing is committed
+  until the swipe, so expiring the quote is no reason to discard the bank and
+  the amount. Note that if the user typed the **receive** side, a new rate
+  changes what they *pay* — which is why the refresh is announced rather than
+  silent. `rateTick` in `FlowState` drives it and `COP_RATE_TICKS` in
+  `money.ts` is the sequence (fixed, not random, so debug jumps reproduce).
+  The tick only advances on this screen, so the outcome and detail screens
+  report the rate the deposit was confirmed at.
 - **Bottom sheets** — drag down or tap the scrim to dismiss; the bank picker
   filters as you type.
 - **Back semantics** — unwinds overlay → sheet → screen, so `Backspace` behaves
@@ -121,6 +138,42 @@ its own frame while the app has one screen with several states:
   glyphs are exported vectors tinted through a CSS mask (`MaskIcon`), because
   Figma bakes them in a neutral colour and applies the real one as a variable
   per variant.
+
+## Synced from Figma (last pass)
+
+The design moved after the first build; these are the changes the prototype now
+carries.
+
+- **Home was revamped.** `Dashboard/Home` gained a third action (the `•••`
+  button), a Payroll account card and an "Add new account" card (four cards in
+  the scrolling row now), a "{{Name}}, access your paycheck now" section with
+  the "Need extra cash?" banner, and a fifth tab. Balances follow the new
+  frames: 3,390.50 USD total, 2,150.00 payroll, 1,240.50 USDc personal.
+- **The Home toast is gone.** The dashboard frames no longer stack a Toast over
+  the header — status now lives in the feed row ("In progress" / "Cancelled" /
+  "Completed"). `19997:52098` was deleted and redrawn as `20339:32336`. The
+  Toast component itself is untouched, so the debug menu still fires all three
+  tones over any screen.
+- **Two new Request Payment empty states** — "No history yet" (`20339:32868`)
+  and the search miss (`20339:32984`). Reachable from the debug menu; the
+  search field's contents live in `rpQuery` so the no-results frame can be
+  jumped to directly.
+- **Two new emails** — the saved payment link (`20229:17232`) and the expired
+  link (`20229:17293`). All four templates now share the real header gradient,
+  the indigo-950 ground and the exported footer/social marks.
+- **The link-detail sheet (`20025:24763`) instances the same `btnsheet-qr`
+  block as the QR screen**, so both now render one shared `RequestLinkPanel`:
+  amount + reference, the QR card, the link / expiry card and Share link. The
+  sheet closes with the outline "Back to home". The old bespoke "Cancel
+  request" button is gone — the frame doesn't have one.
+- **`19997:52328` (Home / Toast Depósito Completado) and `19997:53301` (Detalle
+  Transacción / Depósito Completado) were moved out of the section** but still
+  exist in the file, so their debug-menu entries still resolve.
+- **"Home / Dashboard Principal" (`19896:62436`) was left on the pre-revamp
+  component** — two cards, four tabs, no paycheck banner. Every other Home frame
+  uses the new one, so the prototype renders all Home states with the revamped
+  component and keeps the fresh-account feed for the entry state. Worth
+  confirming that's what you want.
 
 ## Notes on fidelity
 
@@ -139,8 +192,15 @@ its own frame while the app has one screen with several states:
   `2,000.00 COP → 3,800,000 USDc` while its own rate line reads
   `1 USDc = 3,800 COP` — they contradict each other, so the frames are
   placeholders. `money.ts` derives real values from the stated rate, which is
-  what makes the keypad worth testing. The min/max limits there (10 / 10,000
-  USD) are assumed — replace with the real ones.
+  what makes the keypad worth testing. There is **no minimum**; the only
+  threshold is the 10,000 USD one above which a deposit may need extra
+  documentation, and that is a **notice, not a block** — the toast fires and
+  Continue stays enabled. The threshold itself is assumed; replace it with the
+  real one.
+- **The empty-state copy is drawn on the wrong tab.** `20339:32868` selects
+  "Awaiting payment" but reads "No history yet / Paid, expired, and canceled
+  requests will show up here" — Past-tab copy. Kept verbatim rather than
+  inventing a per-tab variant; give it real copy when you have it.
 - **Two places the design pastes a screenshot** rather than composing UI: the
   iOS keyboard on the Request Payment amount frame, and the share sheet. Both
   are rebuilt as live components here, so they're interactive but not

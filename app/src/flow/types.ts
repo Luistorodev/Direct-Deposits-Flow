@@ -73,6 +73,12 @@ export type FlowState = {
   entry: 'send' | 'receive'
   bank: Bank | null
 
+  /** Which re-quote the numbers are held at. The review screen holds a rate
+   *  for 60s and then steps this, which is what makes the countdown real.
+   *  It stops advancing once the flow leaves that screen, so the outcome and
+   *  detail screens report the rate the deposit was confirmed at. */
+  rateTick: number
+
   status: TxStatus
   toast: Toast
 
@@ -86,8 +92,16 @@ export type FlowState = {
   rpCreating: boolean
   /** Which tab the manage screen shows. */
   rpTab: 'awaiting' | 'past'
-  /** Notification preview variant, for the push/email frames. */
-  notification: 'usd' | 'cop'
+  /** What the manage screen's search field holds. In flow state rather than
+   *  local state so the debug menu can drop you straight into the
+   *  no-results frame. */
+  rpQuery: string
+  /** Empties the manage list, which is the only way to reach the "No history
+   *  yet" frame with the seeded rows in place. */
+  rpEmpty: boolean
+  /** Notification preview variant, for the push/email frames. The two rp-*
+   *  ones are the request-payment emails (20229:17232 / 20229:17293). */
+  notification: 'usd' | 'cop' | 'rp-link' | 'rp-expired'
 
   /** True once a deposit exists, so Home shows the COP deposit row instead of
    *  the default reimbursement one. Distinguishes the Home frames. */
@@ -114,7 +128,10 @@ export type Action =
   | { type: 'deposit-created' }
   | { type: 'set-rp-creating'; value: boolean }
   | { type: 'set-rp-tab'; tab: 'awaiting' | 'past' }
+  | { type: 'set-rp-query'; value: string }
   | { type: 'pick-bank'; bank: Bank }
+  /** The held rate expired: step to the next one. */
+  | { type: 'requote' }
   | { type: 'set-status'; status: TxStatus }
   | { type: 'toast'; toast: Toast }
   | { type: 'set-loading-quote'; value: boolean }

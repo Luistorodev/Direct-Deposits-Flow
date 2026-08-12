@@ -129,6 +129,11 @@
   "file": "dots-horizontal.svg",
   "hash": "3e48c365f5c49974"
  },
+ "email-hero-placeholder": {
+  "bytes": 14295,
+  "file": "email-hero-placeholder.png",
+  "hash": "1d0afc81b43704c1"
+ },
  "eye": {
   "bytes": 2490,
   "file": "eye.svg",
@@ -204,10 +209,20 @@
   "file": "illus-coin-1.png",
   "hash": "e287e12050bde18c"
  },
+ "illus-empty-history": {
+  "bytes": 1966472,
+  "file": "illus-empty-history.png",
+  "hash": "ae6402485e6a504e"
+ },
  "illus-failed": {
   "bytes": 4781,
   "file": "illus-failed.svg",
   "hash": "b958e85ae53b3f9d"
+ },
+ "illus-file-search": {
+  "bytes": 3256607,
+  "file": "illus-file-search.png",
+  "hash": "074704112f79441e"
  },
  "illus-in-process": {
   "bytes": 3335,
@@ -249,10 +264,20 @@
   "file": "ontop-isologo.svg",
   "hash": "1429d3b0294934b1"
  },
+ "ontop-isologo-white": {
+  "bytes": 1980,
+  "file": "ontop-isologo-white.svg",
+  "hash": "2bc4caf3845288af"
+ },
  "ontop-logo": {
   "bytes": 40717,
   "file": "ontop-logo.png",
   "hash": "e20e5524b862f323"
+ },
+ "ontop-logo-white": {
+  "bytes": 8412,
+  "file": "ontop-logo-white.svg",
+  "hash": "51ff96f13b01d2b3"
  },
  "plus": {
   "bytes": 1008,
@@ -324,10 +349,30 @@
   "file": "shield-tick.svg",
   "hash": "1983298e34bd4426"
  },
+ "social-globe": {
+  "bytes": 1642,
+  "file": "social-globe.svg",
+  "hash": "03f6700e9a7fa0f4"
+ },
+ "social-instagram": {
+  "bytes": 4086,
+  "file": "social-instagram.svg",
+  "hash": "2bac9b3948262e89"
+ },
+ "social-linkedin": {
+  "bytes": 1686,
+  "file": "social-linkedin.svg",
+  "hash": "21d45f16486a507f"
+ },
+ "social-x": {
+  "bytes": 490,
+  "file": "social-x.svg",
+  "hash": "14060e48d36f54e1"
+ },
  "stars-01": {
   "bytes": 4144,
   "file": "stars-01.svg",
-  "hash": "188c6b9defc97388"
+  "hash": "e1902c0c8b7c5991"
  },
  "switch-arrow": {
   "bytes": 679,

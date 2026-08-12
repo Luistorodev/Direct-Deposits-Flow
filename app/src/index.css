@@ -37,6 +37,8 @@
   /* Status */
   --color-success: #137030;
   --color-success-mid: #309048;
+  /* Green/800 — the incoming amount in Home's transaction feed. */
+  --color-success-deep: #027948;
   --color-success-tint: #e8ffea;
   --color-danger: #d93128;
   --color-danger-strong: #b00f0e;

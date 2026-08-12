@@ -3,8 +3,6 @@ import { useEffect } from 'react'
 import {
   CURRENCY,
   MAX_AMOUNT,
-  MIN_AMOUNT,
-  RATES,
   formatAmount,
   formatCop,
   quote,
@@ -28,10 +26,10 @@ import { FlagCO, FlagUS, Icon, UsdcCoin, UsdcMark } from '../ui/figma'
  *  the switch control (or tapping the other field) flips the direction. So the
  *  user can say "I want to send 200,000 COP" or "I want to receive 50 USDc". */
 export function Amount() {
-  const { amountRaw, method, loadingQuote, entry } = useFlow()
+  const { amountRaw, method, loadingQuote, entry, rateTick } = useFlow()
   const dispatch = useDispatch()
   const m = method ?? 'cop'
-  const { send, receive, rate, issue } = quote(m, amountRaw, entry)
+  const { send, receive, rate, notice } = quote(m, amountRaw, entry, rateTick)
   const source = CURRENCY[m]
   const toastTop = useToastTop()
 
@@ -47,7 +45,9 @@ export function Amount() {
   }, [loadingQuote, dispatch])
 
   const typedSomething = amountRaw !== ''
-  const canContinue = send > 0 && !issue && !loadingQuote
+  // The documentation notice never gates Continue — it is advisory only, and
+  // there is no minimum, so any amount above zero can go through.
+  const canContinue = send > 0 && !loadingQuote
 
   return (
     <div className="relative flex h-full flex-col bg-canvas">
@@ -139,10 +139,11 @@ export function Amount() {
         onBackspace={() => dispatch({ type: 'backspace' })}
       />
 
-      {/* Limit warning — the design shows the dark pill toast over the header,
-          not an inline field error. Same placement as every other toast. */}
+      {/* Documentation notice — the design shows the dark pill toast over the
+          header, not an inline field error. Same placement as every other
+          toast, and it does not block the CTA. */}
       <AnimatePresence>
-        {issue && (
+        {notice && (
           <motion.div
             className="absolute inset-x-0 z-30 flex justify-center px-[16px]"
             style={{ top: toastTop }}
@@ -152,9 +153,7 @@ export function Amount() {
             transition={{ type: 'spring', stiffness: 380, damping: 32 }}
           >
             <PillToast tone="info">
-              {issue === 'below-min'
-                ? `Minimum deposit is ${asLocal(MIN_AMOUNT, m)}`
-                : `Amounts over ${asLocal(MAX_AMOUNT, m)} may need extra documentation`}
+              {`Amounts over ${asLocal(MAX_AMOUNT, m, rate)} may need extra documentation`}
             </PillToast>
           </motion.div>
         )}
@@ -163,9 +162,11 @@ export function Amount() {
   )
 }
 
-function asLocal(usd: number, method: keyof typeof CURRENCY) {
+/** The threshold, stated in whatever the user is paying with — so it moves
+ *  with the rate in force rather than a baked-in one. */
+function asLocal(usd: number, method: keyof typeof CURRENCY, rate: number) {
   return method === 'cop'
-    ? `$${formatCop(usd * RATES.cop)} COP`
+    ? `$${formatCop(usd * rate)} COP`
     : `$${formatAmount(usd)}`
 }
 

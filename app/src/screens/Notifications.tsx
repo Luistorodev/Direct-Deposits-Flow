@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useDispatch, useFlow } from '../flow/store'
 import { useDevice } from '../harness/DeviceContext'
 import { StatusBar } from '../ui/primitives'
@@ -52,107 +53,242 @@ export function PushPreview() {
   )
 }
 
-/** Email / Confirmación Depósito Recibido (19997:52026) and Confirmación
- *  Depósito COP (20081:345378). The frames are 680px wide — wider than any
- *  phone — so the email is rendered at its true width and scaled down to fit
- *  the viewport, which is how you'd actually preview it on a device. */
+/** The four email frames: Confirmación Depósito Recibido (19997:52026) and
+ *  Depósito COP (20081:345378), plus the two request-payment ones added in the
+ *  revamp — Email (20229:17232) and Email Link Expirado (20229:17293).
+ *
+ *  The frames are 680px wide — wider than any phone — so the email is rendered
+ *  at its true width and scaled down to fit the viewport, which is how you'd
+ *  actually preview it on a device. */
 export function EmailPreview() {
   const { notification } = useFlow()
   const device = useDevice()
   // Fit the email's true 680px width to the device without reflowing it.
   const scale = device.width / 680
 
-  const rows =
-    notification === 'cop'
-      ? [
-          ['You deposited:', '60,000.00 COP'],
-          ['Exchange rate:', '1 USDc = 3,800 COP'],
-          ['Added to your balance:', '15.00 USDc'],
-          ['Deposited to:', '{Account Name (e.g., Personal account, Euro wallet, etc)}'],
-          ['Date & time:', 'Dec 20, 2024 · 18:45'],
-        ]
-      : [
-          ['You deposited:', '60,000.00 COP'],
-          ['Exchange rate:', '1 USDc = 3,800 COP'],
-          ['Added to your balance:', '15.00 USDc'],
-          ['Deposited to:', '{Account Name (e.g., Personal account, Euro wallet, etc)}'],
-          ['Date & time:', 'Dec 20, 2024 · 18:45'],
-        ]
-
   return (
-    <div className="no-scrollbar h-full overflow-y-auto bg-[#0d0a24]">
+    <div className="no-scrollbar h-full overflow-y-auto bg-[#08051a]">
       <div
         className="origin-top-left"
         style={{ width: 680, transform: `scale(${scale})` }}
       >
-        <EmailBody rows={rows} />
+        <EmailShell>
+          {notification === 'rp-link' ? (
+            <PaymentLinkEmail />
+          ) : notification === 'rp-expired' ? (
+            <LinkExpiredEmail />
+          ) : (
+            <DepositEmail />
+          )}
+        </EmailShell>
       </div>
     </div>
   )
 }
 
-function EmailBody({ rows }: { rows: string[][] }) {
+/** The email chrome every template shares: the indigo gradient header band and
+ *  the technical footer. Indigo-950 ground (#08051a). */
+function EmailShell({ children }: { children: ReactNode }) {
   return (
-    <div className="w-[680px] bg-[#0d0a24] pb-[40px] text-white">
-      {/* Header band */}
+    <div className="w-[680px] bg-[#08051a] text-[#fcfcfd]">
       <div
-        className="flex h-[70px] items-center justify-center"
+        className="flex items-center justify-center py-[24px]"
         style={{
           background:
-            'linear-gradient(90deg, #150f3a 0%, #2a1f6b 50%, #4b3aa8 100%)',
+            'linear-gradient(252.24deg, #4c3e97 22.7%, #7064ac 27.27%, #21136c 58.18%, #1b0f57 67.42%, #08051a 111.03%)',
         }}
       >
-        <img
-          alt="Ontop"
-          src="/figma/ontop-logo.png"
-          className="h-[18px] w-[135px] object-contain brightness-0 invert"
-        />
-      </div>
-
-      <div className="px-[64px] pt-[40px]">
-        <p className="text-[32px] leading-[38px] font-bold">
-          Your money has arrived.
-        </p>
-
-        <div className="mt-[40px] text-[15px] leading-[24px]">
-          <p>Great news, (name):</p>
-          <p>we converted your deposit to USDc and added it to your balance.</p>
-        </div>
-
-        <div className="mt-[28px] rounded-[12px] border border-white/10 bg-white/[0.04] px-[24px] py-[8px]">
-          {rows.map(([label, value], i) => (
-            <div
-              key={label}
-              className={`py-[14px] ${i < rows.length - 1 ? 'border-b border-white/12' : ''}`}
-            >
-              <p className="text-[14px] leading-[20px] text-white/85">{label}</p>
-              <p className="text-[14px] leading-[20px] text-white">{value}</p>
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-[28px] text-[15px] leading-[24px]">
-          To see a full breakdown of the costs or to manage your funds, head over
-          to the app.
-        </p>
-        <p className="mt-[24px] text-[15px] leading-[24px]">The Ontop Team</p>
-
-        <div className="mt-[44px] flex justify-center">
-          <button className="rounded-full bg-brand px-[28px] py-[12px] text-[15px] font-medium text-white">
-            View my deposit
-          </button>
+        <div className="relative">
+          <img
+            alt="Ontop"
+            src="/figma/ontop-logo-white.svg"
+            className="h-[26.25px] w-[94.9px] object-contain"
+          />
+          <span className="absolute top-[2.19px] left-[95.9px] flex size-[10.1px] items-center justify-center rounded-[1.26px] border-[0.252px] border-white text-[7.57px] font-medium text-white">
+            AI
+          </span>
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="mt-[64px] flex flex-col items-center gap-[12px] px-[64px] text-center">
-        <p className="text-[15px]">Ontop Team</p>
+      {children}
+
+      <EmailFooter />
+    </div>
+  )
+}
+
+/** Email / Confirmación Depósito Recibido — unchanged by the revamp. */
+function DepositEmail() {
+  const rows = [
+    ['You deposited:', '60,000.00 COP'],
+    ['Exchange rate:', '1 USDc = 3,800 COP'],
+    ['Added to your balance:', '15.00 USDc'],
+    ['Deposited to:', '{Account Name (e.g., Personal account, Euro wallet, etc)}'],
+    ['Date & time:', 'Dec 20, 2024 · 18:45'],
+  ]
+
+  return (
+    <div className="px-[64px] pt-[40px] pb-[64px]">
+      <p className="text-[32px] leading-[40px] font-bold">
+        Your money has arrived.
+      </p>
+
+      <div className="mt-[40px] text-[16px] leading-[24px] font-medium">
+        <p>Great news, (name):</p>
+        <p>we converted your deposit to USDc and added it to your balance.</p>
+      </div>
+
+      <div className="mt-[28px] rounded-[12px] border border-white/10 bg-white/[0.04] px-[24px] py-[8px]">
+        {rows.map(([label, value], i) => (
+          <div
+            key={label}
+            className={`py-[14px] ${i < rows.length - 1 ? 'border-b border-white/12' : ''}`}
+          >
+            <p className="text-[14px] leading-[20px] text-white/85">{label}</p>
+            <p className="text-[14px] leading-[20px] text-white">{value}</p>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-[28px] text-[16px] leading-[24px] font-medium">
+        To see a full breakdown of the costs or to manage your funds, head over
+        to the app.
+      </p>
+      <p className="mt-[24px] text-[16px] leading-[24px] font-medium">
+        The Ontop Team
+      </p>
+
+      <div className="mt-[40px] flex justify-center">
+        <EmailButton>View my deposit</EmailButton>
+      </div>
+    </div>
+  )
+}
+
+/** Email (20229:17232) — the saved payment link, sent to the payer. */
+function PaymentLinkEmail() {
+  return (
+    <div className="pb-[64px]">
+      <img
+        alt=""
+        src="/figma/email-hero-placeholder.png"
+        className="h-[320px] w-full object-cover"
+      />
+
+      <div className="px-[64px] py-[24px]">
+        <p className="text-[32px] leading-[40px] font-bold">
+          We saved your payment link so you don&rsquo;t lose it it&rsquo;s good
+          for 2 days.
+        </p>
+      </div>
+
+      <div className="mx-auto w-[552px] text-[16px] leading-[24px] font-medium whitespace-pre-line">
+        <p>Hello (name)</p>
+        <p>&nbsp;</p>
+        <p>
+          You&rsquo;re almost there. Here&rsquo;s the link to finish adding money
+          to your account — we saved it so you don&rsquo;t lose it.
+        </p>
+        <p>&nbsp;</p>
+        <p>
+          You&rsquo;ll receive US$100. When you open the link you&rsquo;ll see
+          the exact amount to pay in pesos and confirm it before anything moves.
+        </p>
+        <p>&nbsp;</p>
+        <p>
+          Your link:{' '}
+          <span className="text-[#a68afa] underline">{'{Payment_Link}'}</span>
+        </p>
+      </div>
+
+      <div className="flex justify-center px-[64px] pt-[40px]">
+        <EmailButton className="w-[160px]">Pay now</EmailButton>
+      </div>
+    </div>
+  )
+}
+
+/** Email Link Expirado (20229:17293) — the link ran out, nothing was charged. */
+function LinkExpiredEmail() {
+  return (
+    <div className="pb-[64px]">
+      <div className="px-[64px] py-[24px]">
+        <p className="text-[32px] leading-[40px] font-bold">
+          Your deposit link has expired
+        </p>
+      </div>
+
+      <div className="mx-auto w-[552px] text-[16px] leading-[24px] font-medium">
+        <p>Hello (name)</p>
+        <p>&nbsp;</p>
+        <p>
+          The link to add US${'{Amount}'} to your account has expired, so it can
+          no longer be used. No money was charged.
+        </p>
+        <p>&nbsp;</p>
+        <p>
+          Want to continue? Open the Ontop app to start a new deposit —
+          you&rsquo;ll confirm the exact amount in pesos before anything moves.
+        </p>
+        <p>&nbsp;</p>
+        <p>For your reference:</p>
+        <p className="text-[#a68afa]">Amount: US${'{Amount}'}</p>
+        <p className="text-[#a68afa]">Transaction ID: {'{TransactionID}'}</p>
+        <p>&nbsp;</p>
+        <p>
+          Questions about this deposit? Contact our support team and we&rsquo;ll
+          help you out.
+        </p>
+      </div>
+
+      <div className="flex justify-center gap-[16px] px-[64px] pt-[40px]">
+        <EmailButton tone="secondary">Contact support</EmailButton>
+        <EmailButton>Open the app</EmailButton>
+      </div>
+    </div>
+  )
+}
+
+/** The design system's md Button, in its two email tones. */
+function EmailButton({
+  children,
+  tone = 'primary',
+  className = '',
+}: {
+  children: ReactNode
+  tone?: 'primary' | 'secondary'
+  className?: string
+}) {
+  return (
+    <button
+      className={`flex h-[44px] items-center justify-center rounded-[100px] px-[20px] text-[14px] leading-[20px] font-medium text-white ${
+        tone === 'primary' ? 'bg-brand' : 'bg-[#667085]'
+      } ${className}`}
+    >
+      {children}
+    </button>
+  )
+}
+
+/** Footer, variant "Technical" — shared by every template. */
+const SOCIALS = ['social-globe', 'social-linkedin', 'social-instagram'] as const
+
+function EmailFooter() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-[24px] px-[10px] pt-[40px] pb-[48px] text-center">
+      <div className="flex w-[92px] flex-col items-center gap-[8px]">
+        <p className="text-[16px] leading-[24px] font-medium text-white">
+          Ontop Team
+        </p>
         <img
           alt=""
-          src="/figma/ontop-isologo.svg"
-          className="h-[28px] brightness-0 invert"
+          src="/figma/ontop-isologo-white.svg"
+          className="h-[32px] w-[45px] object-contain"
         />
-        <p className="mt-[12px] text-[11px] leading-[18px] text-white/70">
+      </div>
+
+      <div className="w-[464px] text-[12px] leading-[16px] tracking-[0.246px]">
+        <p>
           Please note that we may still send you transactional or administrative
           messages related to the Services even after you have opted out of
           receiving our communications, according to our Privacy Policy{' '}
@@ -160,26 +296,35 @@ function EmailBody({ rows }: { rows: string[][] }) {
             https://www.getontop.com/privacy-policy/
           </span>
         </p>
-        <p className="text-[11px] leading-[18px] text-white/70">
+        <p className="mt-[16px]">
           DISCLAIMER: Information contained in this communication should not be
           regarded as an offer, solicitation, promotion, or advertisement of any
           financial services (including money transfer services) in any country
           where such offer, solicitation, promotion, or advertisement is not
           permissible under applicable local law(s).
         </p>
-        <p className="text-[11px] leading-[18px] text-brand">
-          Full Disclaimer: https://www.getontop.com/legal/solicitation-rule-disclaimer
+        <p className="text-brand">
+          Full Disclaimer:{' '}
+          https://www.getontop.com/legal/solicitation-rule-disclaimer
         </p>
-        <p className="mt-[8px] text-[12px] text-white/80">
+      </div>
+
+      <div className="flex flex-col items-center gap-[12px]">
+        <p className="text-[12px] leading-[16px] tracking-[0.246px] text-white">
           2026 Ontop. All rights Reserved.{' '}
           <span className="text-brand underline">Terms of service</span>
         </p>
-        <div className="mt-[12px] flex items-center gap-[20px] text-white/85">
-          {['🌐', 'in', '◎', '✕'].map((g) => (
-            <span key={g} className="text-[16px]">
-              {g}
-            </span>
+        <div className="flex items-center justify-center gap-[36px]">
+          {SOCIALS.map((s) => (
+            <img key={s} alt="" src={`/figma/${s}.svg`} className="size-[28px]" />
           ))}
+          <span className="flex size-[28px] items-center justify-center rounded-full bg-[#fcfcfd]">
+            <img
+              alt=""
+              src="/figma/social-x.svg"
+              className="h-[14.24px] w-[15.17px]"
+            />
+          </span>
         </div>
       </div>
     </div>

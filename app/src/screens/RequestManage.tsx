@@ -4,31 +4,34 @@ import { Icon } from '../ui/figma'
 import {
   HomeIndicator,
   NavBar,
+  OutlineButton,
   PrimaryButton,
   ScreenBody,
   Sheet,
   StatusBar,
 } from '../ui/primitives'
-import { PAY_LINK } from './RequestQr'
+import { PAY_LINK, RequestLinkPanel, ShareSheet } from './RequestQr'
 
 type Link = {
   id: string
   amount: string
   meta: string
+  /** "Request #03" — the reference the card carries under the date. */
+  ref: string
   status: 'Awaiting' | 'Paid' | 'Expired'
 }
 
 /** The rows the design lists in each tab. */
 const AWAITING: Link[] = [
-  { id: 'r1', amount: '$10,000.00 USDc', meta: 'Expires in 19 hours', status: 'Awaiting' },
-  { id: 'r2', amount: '$8,000.00 USDc', meta: 'Expires in 19 hours', status: 'Awaiting' },
-  { id: 'r3', amount: '$500.00 USDc', meta: 'Expires in 42 minutes', status: 'Awaiting' },
+  { id: 'r1', amount: '$ 10,000.00 USDc', meta: 'Expires in 19 hours', ref: 'Request #03', status: 'Awaiting' },
+  { id: 'r2', amount: '$ 8,000.00 USDc', meta: 'Expires in 19 hours', ref: 'Request #02', status: 'Awaiting' },
+  { id: 'r3', amount: '$ 500.00 USDc', meta: 'Expires in 42 minutes', ref: 'Request #01', status: 'Awaiting' },
 ]
 
 const PAST: Link[] = [
-  { id: 'p1', amount: '$2,000.00 USDc', meta: 'Paid Dec 20, 2024', status: 'Paid' },
-  { id: 'p2', amount: '$1,250.00 USDc', meta: 'Paid Dec 14, 2024', status: 'Paid' },
-  { id: 'p3', amount: '$300.00 USDc', meta: 'Expired Dec 2, 2024', status: 'Expired' },
+  { id: 'p1', amount: '$ 2,000.00 USDc', meta: 'Paid Dec 20, 2024', ref: 'Request #03', status: 'Paid' },
+  { id: 'p2', amount: '$ 1,250.00 USDc', meta: 'Paid Dec 14, 2024', ref: 'Request #02', status: 'Paid' },
+  { id: 'p3', amount: '$ 300.00 USDc', meta: 'Expired Dec 2, 2024', ref: 'Request #01', status: 'Expired' },
 ]
 
 const BADGE: Record<Link['status'], string> = {
@@ -41,14 +44,24 @@ const BADGE: Record<Link['status'], string> = {
  *  (20080:65798) — the same screen, switched by the filter chips. The link
  *  detail sheet is 20025:24763. */
 export function RequestManage() {
-  const { rpTab, sheet } = useFlow()
+  const { rpTab, sheet, rpQuery: query, rpEmpty } = useFlow()
   const dispatch = useDispatch()
-  const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<Link | null>(null)
 
-  const rows = (rpTab === 'awaiting' ? AWAITING : PAST).filter((r) =>
+  const seed = rpEmpty ? [] : rpTab === 'awaiting' ? AWAITING : PAST
+  const rows = seed.filter((r) =>
     r.amount.toLowerCase().includes(query.trim().toLowerCase()),
   )
+
+  const copyLink = () => {
+    // navigator.clipboard needs a secure context; the toast is the point here.
+    navigator.clipboard?.writeText(`https://${PAY_LINK}`).catch(() => {})
+    dispatch({ type: 'close-sheet' })
+    dispatch({
+      type: 'toast',
+      toast: { id: 'copied', tone: 'success', title: 'Link copied to clipboard' },
+    })
+  }
 
   return (
     <div className="flex h-full flex-col bg-canvas">
@@ -73,7 +86,9 @@ export function RequestManage() {
                 <Icon name="search-sm" />
                 <input
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) =>
+                    dispatch({ type: 'set-rp-query', value: e.target.value })
+                  }
                   placeholder="Search"
                   className="h-[24px] min-w-0 flex-1 text-[16px] leading-[24px] text-black outline-none placeholder:text-warm-muted"
                 />
@@ -94,7 +109,7 @@ export function RequestManage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-[8px]">
+          <div className="flex flex-1 flex-col gap-[8px]">
             {rows.map((r) => (
               <button
                 key={r.id}
@@ -112,6 +127,9 @@ export function RequestManage() {
                     <span className="w-full truncate text-left text-[12px] leading-[16px] font-medium text-[#667085]">
                       {r.meta}
                     </span>
+                    <span className="w-full truncate text-left text-[12px] leading-[16px] text-[#667085]">
+                      {r.ref}
+                    </span>
                   </span>
                   <span
                     className={`flex h-[20px] shrink-0 items-center justify-center rounded-[100px] px-[8px] py-[2px] text-[12px] leading-[16px] font-medium ${BADGE[r.status]}`}
@@ -124,11 +142,20 @@ export function RequestManage() {
                 </span>
               </button>
             ))}
-            {!rows.length && (
-              <p className="py-[12px] text-[14px] leading-[20px] text-muted">
-                Nothing here yet.
-              </p>
-            )}
+            {!rows.length &&
+              (query.trim() ? (
+                <EmptyState
+                  illustration="illus-file-search"
+                  title={`No results for "${query.trim()}"`}
+                  body="Try a different amount, name, or date."
+                />
+              ) : (
+                <EmptyState
+                  illustration="illus-empty-history"
+                  title="No history yet"
+                  body="Paid, expired, and canceled requests will show up here."
+                />
+              ))}
           </div>
         </div>
       </ScreenBody>
@@ -147,68 +174,71 @@ export function RequestManage() {
 
       <HomeIndicator />
 
-      {/* Detalle Link (Bottom Sheet) — node 20025:24763. */}
+      {/* Detalle Link (Bottom Sheet) — node 20025:24763. The sheet instances
+          the same "btnsheet-qr" block as the QR screen, then closes with the
+          outline "Back to home". */}
       <Sheet
         open={sheet === 'rp-link-detail'}
         onClose={() => dispatch({ type: 'close-sheet' })}
       >
         {selected && (
-          <div className="flex flex-col gap-[16px] px-[16px] pt-[8px] pb-[8px]">
-            <div className="flex flex-col gap-[2px]">
-              <p className="text-[18px] leading-[22px] font-semibold tracking-[-0.36px] text-ink">
-                {selected.amount}
-              </p>
-              <p className="text-[14px] leading-[20px] text-muted">
-                {selected.meta}
-              </p>
-            </div>
+          <div className="flex flex-col gap-[16px] px-[16px] pt-[4px] pb-[8px]">
+            <RequestLinkPanel
+              amount={selected.amount}
+              reference={selected.ref}
+              onCopy={copyLink}
+              onShare={() => dispatch({ type: 'open-sheet', sheet: 'rp-share' })}
+            />
 
-            <div className="flex items-center justify-center rounded-[20px] border border-line-soft bg-white p-[12px]">
-              <img
-                alt="Payment QR code"
-                src="/figma/qr-code.png"
-                className="size-[161px] rounded-tl-[20px] rounded-tr-[20px] rounded-br-[8px] rounded-bl-[1px] object-cover"
-              />
-            </div>
-
-            <div className="flex w-full items-center gap-[8px] rounded-[16px] border border-line bg-white p-[12px]">
-              <div className="min-w-0 flex-1">
-                <p className="text-[14px] leading-[20px] font-medium text-ink">
-                  Payment link
-                </p>
-                <p className="truncate text-[14px] leading-[20px] font-medium text-[#004eeb]">
-                  {PAY_LINK}
-                </p>
-              </div>
-              <button
-                aria-label="Copy link"
-                onClick={() => {
-                  navigator.clipboard?.writeText(`https://${PAY_LINK}`).catch(() => {})
-                  dispatch({ type: 'close-sheet' })
-                  dispatch({
-                    type: 'toast',
-                    toast: {
-                      id: 'copied',
-                      tone: 'success',
-                      title: 'Link copied to clipboard',
-                    },
-                  })
-                }}
-                className="shrink-0 rounded-[32px] p-[8px] transition active:bg-canvas"
-              >
-                <Icon name="copy-06" />
-              </button>
-            </div>
-
-            {selected.status === 'Awaiting' && (
-              <button className="flex h-[44px] w-full items-center justify-center gap-[6px] rounded-[100px] border-[1.5px] border-danger/40 text-[14px] leading-[20px] font-medium text-danger-strong transition active:scale-[0.98]">
-                <Icon name="x-circle" size={20} />
-                Cancel request
-              </button>
-            )}
+            <OutlineButton
+              onClick={() =>
+                dispatch({ type: 'debug-jump', patch: { screen: 'dashboard' } })
+              }
+            >
+              Back to home
+            </OutlineButton>
           </div>
         )}
       </Sheet>
+
+      {/* Share link opens the same OS share sheet the QR screen uses. */}
+      <ShareSheet
+        open={sheet === 'rp-share'}
+        onClose={() => dispatch({ type: 'close-sheet' })}
+        onCopy={copyLink}
+      />
+    </div>
+  )
+}
+
+/** The empty states from Request Payment / Empty State (20339:32868) and
+ *  Empty State / Sin resultados de busqueda (20339:32984): an 80px
+ *  illustration at 40% over Title sm + Body md, centred in the list area.
+ *
+ *  The design draws the "No history yet" copy while the Awaiting chip is
+ *  selected. Kept verbatim rather than inventing a per-tab variant. */
+function EmptyState({
+  illustration,
+  title,
+  body,
+}: {
+  illustration: 'illus-empty-history' | 'illus-file-search'
+  title: string
+  body: string
+}) {
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-[4px]">
+      <img
+        alt=""
+        src={`/figma/${illustration}.png`}
+        className="size-[80px] object-cover opacity-40"
+      />
+      <p className="w-full truncate text-center text-[16px] leading-[22px] font-semibold text-[#667085]">
+        {title}
+      </p>
+      <p className="w-full text-center text-[14px] leading-[20px] text-[#667085]">
+        {body}
+      </p>
     </div>
   )
 }

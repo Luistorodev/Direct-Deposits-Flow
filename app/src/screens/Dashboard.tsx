@@ -5,29 +5,40 @@ import type { TxStatus } from '../flow/types'
 import { HomeIndicator, ScreenBody, StatusBar } from '../ui/primitives'
 import { FlagUS, Icon, UsdcMark } from '../ui/figma'
 
+/** The feed labels the revamped Dashboard/Home uses. Not the same words as the
+ *  transaction detail screen: the row says "In progress" / "Cancelled". */
 const STATUS_LABEL: Record<TxStatus, string> = {
-  processing: 'Processing',
-  failed: 'Failed',
+  processing: 'In progress',
+  failed: 'Cancelled',
   completed: 'Completed',
 }
 
-/** Home / Dashboard Principal — node 19896:62436. Uses the warm neutral ramp
+/** The account balances the frames draw. Total = payroll + personal, which is
+ *  why Home reads 3,390.50 before a deposit and 3,554.68 after a 164.18 one. */
+const PAYROLL = 2150
+const PERSONAL = 1240.5
+
+/** Home — the revamped Dashboard/Home component (instance 20339:32337, as it
+ *  appears in Toast Depósito en Proceso, Dashboard Depósito Completado, Toast
+ *  Depósito Fallido and Dashboard Post-Depósito). Warm neutral ramp
  *  (#423d3e / #776e6f), not the gray-blue one the add-funds flow uses.
  *
- *  The same component covers the five other Home frames (the toast variants and
- *  the post-deposit one): the transaction feed and balance react to the flow,
- *  which is what actually differs between those frames. */
+ *  One component covers every Home frame: the feed, the balance and the row's
+ *  status are what actually differ between them.
+ *
+ *  Note: "Home / Dashboard Principal" (19896:62436) is still pinned to the
+ *  pre-revamp component in Figma — two cards, four tabs, no paycheck banner.
+ *  The prototype renders every Home state with the revamped component and
+ *  keeps the fresh-account feed for the entry state. */
 export function Dashboard() {
   const dispatch = useDispatch()
-  const { status, amountRaw, method, depositInFeed } = useFlow()
+  const { status, amountRaw, method, depositInFeed, entry, rateTick } = useFlow()
+  const deposit = quote(method ?? 'cop', amountRaw, entry, rateTick)
 
-  // Once a deposit lands, it shows up in the balance — otherwise this frame is
-  // a fresh account at 0.00, exactly as the design draws it.
-  const landed =
-    depositInFeed && status === 'completed'
-      ? quote(method ?? 'cop', amountRaw).receive
-      : 0
-  const balance = formatAmount(landed)
+  // Once a deposit lands it shows up in the USDc account and in the total.
+  const landed = depositInFeed && status === 'completed' ? deposit.receive : 0
+  const personal = PERSONAL + landed
+  const total = PAYROLL + personal
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-canvas">
@@ -48,7 +59,7 @@ export function Dashboard() {
 
         {/* Header */}
         <div className="flex shrink-0 items-center gap-[12px] px-[16px] py-[8px]">
-          <div className="flex size-[40px] shrink-0 items-center justify-center rounded-[200px] bg-warm-soft text-[14px] font-semibold text-white">
+          <div className="flex size-[40px] shrink-0 items-center justify-center rounded-[200px] bg-black text-[14px] font-semibold text-white">
             AS
           </div>
           <div className="min-w-0 flex-1">
@@ -84,55 +95,68 @@ export function Dashboard() {
               </div>
               <div className="flex items-start justify-between gap-[8px]">
                 <div>
-                  <p className="text-[18px] leading-[24px] font-semibold text-warm-ink">
-                    {balance} USD
+                  <p className="text-[18px] leading-[22px] font-semibold tracking-[-0.36px] text-warm-ink">
+                    {formatAmount(total)} USD
                   </p>
-                  <p className="text-[10px] leading-[14px] font-medium text-faint">
+                  <p className="text-[10px] leading-[14px] font-medium text-warm-muted">
                     All accounts
                   </p>
                 </div>
-                <button className="flex size-[32px] shrink-0 items-center justify-center rounded-[32px] border border-line bg-white drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)]">
+                <button className="flex size-[36px] shrink-0 items-center justify-center rounded-[32px] border border-line-strong bg-white drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)]">
                   <Icon name="eye" />
                 </button>
               </div>
             </div>
 
-            {/* Currency cards — 193px each, so the second one is clipped by the
-                328px column and the row scrolls, as in the design. */}
-            <div className="no-scrollbar -mx-[16px] flex gap-[8px] overflow-x-auto px-[16px]">
+            {/* Currency cards — 193px each, so the row overflows the 328px
+                column and scrolls, as in the design. */}
+            <div className="no-scrollbar -mx-[16px] flex gap-[12px] overflow-x-auto px-[16px]">
+              <CurrencyCard
+                tag="Payroll account"
+                tagIcon={<FlagUS size={16} />}
+                amount={formatAmount(PAYROLL)}
+                footer="USD"
+              />
+              <CurrencyCard
+                tag="Future fund"
+                tagIcon={<FlagUS size={16} />}
+                amount="0.00"
+                footer="Earn up to 3%APY"
+                footerIcon={<Icon name="trend-up-01" size={14} />}
+                footerTone="success"
+              />
               <CurrencyCard
                 tag="Personal account"
                 tagIcon={<UsdcMark size={16} />}
-                amount={balance}
-                footer="USDc"
+                amount={formatAmount(personal)}
+                footer="USDc account"
               />
-              <CurrencyCard
-                tag="Future Fund"
-                tagIcon={<FlagUS size={16} />}
-                amount="0.00"
-                footer="Earn up to 3% APY"
-                footerIcon={<Icon name="trend-up-01" size={12} />}
-                footerTone="success"
-              />
+              <AddAccountCard />
             </div>
 
-            {/* Actions */}
-            <div className="flex items-center gap-[8px]">
-              <button className="flex h-[48px] flex-1 items-center justify-center gap-[8px] rounded-[100px] bg-brand text-[16px] leading-[24px] font-medium text-white transition active:scale-[0.98]">
+            {/* Actions — Send / Add funds / more */}
+            <div className="flex h-[44px] items-center gap-[8px]">
+              <button className="flex h-[44px] flex-1 items-center justify-center gap-[6px] rounded-[100px] bg-brand px-[20px] text-[14px] leading-[20px] font-medium text-white transition active:scale-[0.98]">
                 <Icon name="send-01" />
                 Send
               </button>
               <button
                 onClick={() => dispatch({ type: 'go', screen: 'add-funds' })}
-                className="flex h-[48px] flex-1 items-center justify-center gap-[8px] rounded-[100px] bg-brand-ink text-[16px] leading-[24px] font-medium text-white transition active:scale-[0.98]"
+                className="flex h-[44px] flex-1 items-center justify-center gap-[6px] rounded-[100px] bg-brand-ink px-[20px] text-[14px] leading-[20px] font-medium text-white transition active:scale-[0.98]"
               >
                 <Icon name="plus-sm" />
                 Add funds
               </button>
+              <button
+                aria-label="More"
+                className="flex shrink-0 items-center justify-center rounded-[32px] border border-[#d0d5dd] bg-white p-[12px] drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)] transition active:scale-[0.98]"
+              >
+                <Icon name="dots-horizontal" size={20} />
+              </button>
             </div>
 
             {/* Transactions */}
-            <div className="flex flex-col gap-[16px] overflow-clip rounded-[16px] border border-line bg-white px-[16px] py-[16px]">
+            <div className="flex flex-col gap-[16px] overflow-clip rounded-[20px] border border-line-soft bg-white px-[16px] py-[16px]">
               <div className="flex items-center justify-between gap-[8px]">
                 <p className="text-[16px] leading-[22px] font-semibold text-warm-ink">
                   Transactions
@@ -146,11 +170,12 @@ export function Dashboard() {
                 <TxRow
                   tone="in"
                   title="COP deposit"
+                  titleRamp="cool"
                   status={STATUS_LABEL[status]}
                   statusTone={status}
-                  amount={`${formatAmount(quote(method ?? 'cop', amountRaw).receive)} [USDc]`}
-                  local={`${formatCop(quote(method ?? 'cop', amountRaw).send)} COP`}
-                  amountTone={status === 'completed' ? 'in' : 'neutral'}
+                  amount={`${formatAmount(deposit.receive)} USDc`}
+                  local={`${formatCop(deposit.send)} COP`}
+                  amountTone={status === 'failed' ? 'neutral' : 'in'}
                   onClick={() =>
                     dispatch({ type: 'go', screen: 'transaction-detail' })
                   }
@@ -168,13 +193,22 @@ export function Dashboard() {
                 tone="out"
                 title="Amazon"
                 status="Completed"
-                amount="-90,000 [USDc]"
+                amount="-90,000 [USD]"
+                negative
               />
+            </div>
+
+            {/* Paycheck advance — "Need extra cash?" */}
+            <div className="flex flex-col gap-[13px]">
+              <p className="text-[16px] leading-[22px] font-semibold text-warm-ink">
+                {'{{Name}}'}, access your paycheck now
+              </p>
+              <PaycheckBanner />
             </div>
 
             {/* Braze banner slot — the design ships this as a 328×95
                 placeholder, not real creative. */}
-            <div className="relative flex h-[95px] items-center justify-center rounded-[16px] bg-[#eff1f3]">
+            <div className="relative flex h-[95px] items-center justify-center rounded-[8px] bg-[#eff1f3]">
               <div className="flex flex-col items-center gap-[2px]">
                 <img
                   alt=""
@@ -199,6 +233,16 @@ export function Dashboard() {
                   />
                 </svg>
               </button>
+            </div>
+
+            {/* The isologo the frame parks between the content and the tab
+                bar. */}
+            <div className="flex justify-center pt-[8px]">
+              <img
+                alt="Ontop"
+                src="/figma/ontop-isologo.svg"
+                className="h-[32px] w-[45px] opacity-60"
+              />
             </div>
           </div>
         </ScreenBody>
@@ -227,14 +271,14 @@ function CurrencyCard({
   footerTone?: 'muted' | 'success'
 }) {
   return (
-    <div className="flex h-[107px] w-[193px] shrink-0 flex-col justify-between gap-[8px] rounded-[12px] border border-line bg-white p-[8px]">
-      <div className="flex w-fit items-center gap-[4px] rounded-[16px] border border-line bg-canvas px-[8px] py-[4px]">
+    <div className="flex h-[107px] w-[193px] shrink-0 flex-col justify-between gap-[8px] rounded-[12px] border border-line-soft bg-white p-[8px]">
+      <div className="flex w-fit items-center gap-[4px] rounded-[16px] border border-line bg-canvas p-[4px]">
         {tagIcon}
-        <span className="text-[10px] leading-[14px] font-medium text-warm-muted">
+        <span className="text-[10px] leading-[14px] font-medium text-warm-ink">
           {tag}
         </span>
       </div>
-      <div className="flex flex-col gap-[2px]">
+      <div className="flex flex-col gap-[4px]">
         <p className="text-[24px] leading-[28px] font-semibold text-warm-ink">
           {amount}
         </p>
@@ -253,30 +297,94 @@ function CurrencyCard({
   )
 }
 
+/** "Entity Card / Empty" — the last card in the row: add another account. */
+function AddAccountCard() {
+  return (
+    <button className="flex h-[107px] w-[193px] shrink-0 flex-col items-start justify-end gap-[4px] rounded-[12px] border border-line-soft bg-white p-[8px] text-left transition active:bg-canvas">
+      <span className="flex items-center justify-center rounded-[32px] p-[8px] drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)]">
+        <Icon name="plus-circle" />
+      </span>
+      <span className="text-[14px] leading-[20px] font-medium text-warm-muted">
+        Add new account
+      </span>
+    </button>
+  )
+}
+
+/** "Banner" — the paycheck-advance card: copy on the left, the gradient strip
+ *  and coin render parked on the right, both exported from Figma. */
+function PaycheckBanner() {
+  return (
+    <div className="relative h-[78px] w-full overflow-clip rounded-[12px] border border-line-soft bg-white">
+      <div className="pointer-events-none absolute top-0 right-0 h-full w-[193px] overflow-hidden">
+        <div className="absolute top-0 left-[-167px] h-[78px] w-[359px]">
+          <img
+            alt=""
+            src="/figma/card-bg-1.png"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div
+            className="absolute inset-0 opacity-40 mix-blend-overlay"
+            style={{
+              backgroundImage: 'url(/figma/card-bg-2.png)',
+              backgroundSize: '512px 512px',
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to left, rgba(243,244,246,0) 79.3%, #f3f4f6 100%)',
+            }}
+          />
+        </div>
+      </div>
+      <img
+        alt=""
+        src="/figma/banner-bg.png"
+        className="pointer-events-none absolute top-0 right-[2px] size-[96px] object-cover"
+      />
+      <p className="absolute top-[8px] left-[20px] text-[18.44px] leading-[24.59px] font-semibold text-warm-ink">
+        Need extra cash?
+      </p>
+      <button className="absolute top-[38px] left-[8px] flex w-[177px] items-center justify-center rounded-[32px] bg-[#9747ff] px-[8px] py-[6px] text-[10px] leading-[14px] font-semibold text-white drop-shadow-[0px_1px_1px_rgba(13,12,12,0.05)] transition active:scale-[0.98]">
+        Request now
+      </button>
+    </div>
+  )
+}
+
 /** "Money_mov_Cell" — the transaction row. */
 function TxRow({
   tone,
   title,
+  titleRamp = 'warm',
   status,
   statusTone = 'completed',
   amount,
   amountTone = 'neutral',
+  negative,
   local,
   onClick,
 }: {
   tone: 'in' | 'out'
   title: string
+  /** The deposit row is drawn on the gray-blue ramp, the rest on the warm one
+   *  — the file is mid-migration, so both are in the same card. */
+  titleRamp?: 'warm' | 'cool'
   status: string
   statusTone?: TxStatus
   amount: string
   amountTone?: 'in' | 'neutral'
+  /** Renders the leading minus in the danger colour, as the Amazon row does. */
+  negative?: boolean
   local?: string
   onClick?: () => void
 }) {
   const statusColor = {
-    processing: 'text-brand',
-    failed: 'text-danger',
-    completed: 'text-success-mid',
+    processing: 'text-[#374dc6]',
+    failed: 'text-danger-strong',
+    completed: 'text-success',
   }[statusTone]
 
   return (
@@ -292,7 +400,11 @@ function TxRow({
         <Icon name={tone === 'in' ? 'arrow-down-left' : 'arrow-narrow-up-right'} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col items-start">
-        <span className="w-full truncate text-[14px] leading-[20px] font-medium text-warm-ink">
+        <span
+          className={`w-full truncate text-[14px] leading-[20px] font-medium ${
+            titleRamp === 'cool' ? 'text-ink' : 'text-warm-ink'
+          }`}
+        >
           {title}
         </span>
         <span className={`text-[12px] leading-[16px] font-medium ${statusColor}`}>
@@ -302,46 +414,55 @@ function TxRow({
       <span className="flex shrink-0 flex-col items-end">
         <span
           className={`text-[14px] leading-[20px] font-medium ${
-            amountTone === 'in' ? 'text-success-mid' : 'text-warm-ink'
+            amountTone === 'in' ? 'text-success-deep' : 'text-warm-ink'
           } ${
-            // A failed deposit is struck through, as the Failed frame shows.
+            // A cancelled deposit is struck through, as the Fallido frame shows.
             statusTone === 'failed' ? 'line-through decoration-1' : ''
           }`}
         >
-          {amount}
+          {negative ? (
+            <>
+              <span className="text-danger-strong">-</span>
+              {amount.replace(/^-/, '')}
+            </>
+          ) : (
+            amount
+          )}
         </span>
         {local && (
-          <span className="text-[12px] leading-[16px] text-warm-muted">{local}</span>
+          <span className="text-[12px] leading-[16px] text-muted">{local}</span>
         )}
       </span>
     </button>
   )
 }
 
-/** Four tabs; only the active one is labelled, and it carries a rule above it. */
+/** Five tabs; only the active one is labelled, and it carries a rule above it.
+ *  `name` is a key/aria label — the design only renders the active one. */
 const TABS = [
   { name: 'Home', icon: 'home-05' },
   { name: 'Cards', icon: 'credit-card-02' },
   { name: 'Move', icon: 'switch-horizontal-01' },
   { name: 'Grow', icon: 'rocket-02' },
+  { name: 'Perks', icon: 'stars-01' },
 ] as const
 
 function TabBar() {
   return (
-    <div className="flex shrink-0 items-stretch justify-around border-t border-line bg-white">
+    <div className="flex shrink-0 items-stretch justify-between border-t border-line bg-white">
       {TABS.map((t, i) => (
         <button
           key={t.name}
-          className={`relative flex flex-1 flex-col items-center gap-[2px] pt-[10px] pb-[6px] ${
-            i === 0 ? 'text-brand' : 'text-warm-muted'
+          aria-label={t.name}
+          className={`relative flex flex-1 flex-col items-center justify-center gap-[4px] py-[8px] ${
+            i === 0
+              ? 'border-t-[3px] border-brand pt-[5px] text-brand'
+              : 'text-warm-muted'
           }`}
         >
-          {i === 0 && (
-            <span className="absolute top-[-1px] right-[16px] left-[16px] h-[2px] rounded-full bg-brand" />
-          )}
           <Icon name={t.icon} />
           {i === 0 && (
-            <span className="text-[10px] leading-[14px] font-semibold">
+            <span className="text-[12px] leading-[16px] font-medium">
               {t.name}
             </span>
           )}

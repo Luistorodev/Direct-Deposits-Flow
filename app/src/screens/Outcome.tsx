@@ -13,10 +13,10 @@ import {
 /** Add Funds / Pantalla Depósito en Proceso (19997:52017) and Pantalla
  *  Depósito Fallido (19997:53701) — one template, two states. */
 export function Outcome({ variant }: { variant: 'processing' | 'failed' }) {
-  const { amountRaw, method, entry } = useFlow()
+  const { amountRaw, method, entry, rateTick } = useFlow()
   const dispatch = useDispatch()
   const m = method ?? 'cop'
-  const { send, receive, rate, fee } = quote(m, amountRaw, entry)
+  const { send, receive, rate, fee } = quote(m, amountRaw, entry, rateTick)
   const source = CURRENCY[m]
 
   const paid =

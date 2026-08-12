@@ -1,0 +1,11 @@
+# Dashboard/Home revamp (20339:32337) + Request Payment empty states (20339:32868 / 20339:32984)
+https://www.figma.com/api/mcp/asset/c865296a-68df-4d99-8188-9580ff4fc6ba.png paycheck-banner-bg
+https://www.figma.com/api/mcp/asset/b0b3bfc6-90b2-462d-b260-db339968189d.png paycheck-banner-noise
+https://www.figma.com/api/mcp/asset/7b5decea-0964-4dde-b444-405d3b668b74.png paycheck-coins
+https://www.figma.com/api/mcp/asset/cd831b88-c113-45ab-92da-376780175a85.png tag-flag-usdc
+https://www.figma.com/api/mcp/asset/fe5bfd25-6db8-412d-a504-09f138e62e35.png illus-empty-history
+https://www.figma.com/api/mcp/asset/b9f131ad-eb02-4c37-a080-853a84450f7a.png illus-file-search
+https://www.figma.com/api/mcp/asset/31b8dfa7-279d-4e1d-9476-bc5692b23ac1.svg plus-circle
+https://www.figma.com/api/mcp/asset/a0aae372-9de3-454d-a85a-d1e65c3a3416.svg dots-horizontal
+https://www.figma.com/api/mcp/asset/5c282bfa-a7fc-4d02-830d-09751325d1f2.svg stars-01
+https://www.figma.com/api/mcp/asset/27d669ec-986f-4b0a-9878-af6a76010181.svg trend-up-01
